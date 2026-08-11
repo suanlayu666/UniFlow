@@ -1,0 +1,149 @@
+.green-header { background: #008252; padding: 20rpx 32rpx 40rpx; }
+.header-title { display: block; font-size: 40rpx; font-weight: 600; color: #FFFFFF; }
+.header-sub { display: block; font-size: 24rpx; color: rgba(255,255,255,0.8); margin-top: 8rpx; }
+
+.form-section { padding: 24rpx 32rpx; }
+.form-item { margin-bottom: 32rpx; }
+.form-label { display: block; font-size: 28rpx; font-weight: 600; color: #333; margin-bottom: 12rpx; }
+.form-input { background: #FFFFFF; border-radius: 12rpx; padding: 20rpx 24rpx; font-size: 28rpx; }
+
+.form-picker { background: #FFFFFF; border-radius: 12rpx; padding: 20rpx 24rpx; font-size: 28rpx; display: flex; justify-content: space-between; align-items: center; }
+.picker-placeholder { color: #999; }
+.picker-arrow { color: #999; font-size: 24rpx; }
+
+.tip-card { margin: 16rpx 32rpx; background: #FFF7E6; border-radius: 12rpx; padding: 20rpx 24rpx; display: flex; align-items: flex-start; }
+.tip-icon { font-size: 28rpx; margin-right: 12rpx; }
+.tip-text { font-size: 24rpx; color: #FA8C16; line-height: 1.6; flex: 1; }
+
+.btn-submit { background: #008252; color: #FFFFFF; border-radius: 48rpx; font-size: 32rpx; font-weight: 600; margin: 32rpx; padding: 24rpx 0; }
+.btn-submit::after { border: none; }
+.btn-submit[disabled] { background: #A8D5BC; color: #FFFFFF; }
+
+/* 通用 */
+.loading-state { display: flex; align-items: center; justify-content: center; padding: 200rpx 0; }
+.loading-text { font-size: 28rpx; color: #999; }
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20rpx;
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.form-textarea {
+  background: #FFFFFF;
+  border-radius: 12rpx;
+  padding: 20rpx 24rpx;
+  font-size: 28rpx;
+  width: 100%;
+  height: 160rpx;
+  box-sizing: border-box;
+}
+
+/* 多人模式 */
+.team-size-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.btn-size {
+  width: 56rpx;
+  height: 56rpx;
+  background: #008252;
+  color: #FFFFFF;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.size-num {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333;
+  min-width: 60rpx;
+  text-align: center;
+}
+
+.size-hint {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.member-section {
+  background: #FFFFFF;
+  margin: 16rpx 32rpx;
+  border-radius: 16rpx;
+  padding: 24rpx;
+}
+
+.btn-remove-member {
+  font-size: 24rpx;
+  color: #FF4D4F;
+}
+
+/* 复选框组 */
+.checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.checkbox {
+  width: 40rpx;
+  height: 40rpx;
+  border: 2rpx solid #DDDDDD;
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  color: #FFFFFF;
+}
+
+.checkbox.checked {
+  background: #008252;
+  border-color: #008252;
+}
+
+/* 空字段提示 */
+.empty-fields-tip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 32rpx;
+}
+
+.empty-fields-icon {
+  font-size: 80rpx;
+  margin-bottom: 24rpx;
+}
+
+.empty-fields-text {
+  font-size: 30rpx;
+  color: #333;
+  font-weight: 600;
+  margin-bottom: 12rpx;
+}
+
+.empty-fields-hint {
+  font-size: 26rpx;
+  color: #999;
+}

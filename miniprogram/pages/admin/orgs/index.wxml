@@ -1,0 +1,53 @@
+<!--pages/admin/orgs/index.wxml-->
+<view class="container">
+  <view class="green-header">
+    <text class="header-title">组织管理</text>
+    <text class="header-sub">管理组织认证申请</text>
+  </view>
+
+  <!-- 筛选栏 -->
+  <view class="filter-bar">
+    <view
+      wx:for="{{statusList}}"
+      wx:key="value"
+      class="filter-item {{currentStatus === item.value ? 'active' : ''}}"
+      data-status="{{item.value}}"
+      bindtap="onStatusChange"
+    >{{item.label}}</view>
+  </view>
+
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading-state">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:elif="{{orgList.length === 0}}" class="empty-state">
+    <view class="icon icon-xl"><image src="/images/svg/org.svg" mode="aspectFit"/></view>
+    <text class="empty-text">暂无组织申请</text>
+  </view>
+
+  <!-- 组织列表 -->
+  <view wx:else class="list">
+    <view wx:for="{{orgList}}" wx:key="_id" class="org-card">
+      <view class="card-header">
+        <view class="org-avatar"><view class="icon"><image src="/images/svg/org.svg" mode="aspectFit"/></view></view>
+        <view class="org-info">
+          <text class="org-name">{{item.orgName}}</text>
+          <text class="org-meta">申请人：{{item.applicantName}} · {{item.orgType}}</text>
+        </view>
+        <view class="status-tag status-{{item.status}}">
+          {{item.status === 'pending' ? '待审核' : item.status === 'approved' ? '已通过' : item.status === 'removed' ? '已移除' : '已拒绝'}}
+        </view>
+      </view>
+      <view class="org-desc" wx:if="{{item.orgDesc}}">{{item.orgDesc}}</view>
+      <view class="card-actions" wx:if="{{item.status === 'pending'}}">
+        <button class="btn-action btn-reject" data-id="{{item._id}}" bindtap="onReject">拒绝</button>
+        <button class="btn-action btn-approve" data-id="{{item._id}}" bindtap="onApprove">通过</button>
+      </view>
+      <view class="card-actions" wx:if="{{item.status === 'approved'}}">
+        <button class="btn-action btn-remove" data-userid="{{item.userId}}" bindtap="onRemoveOrg">移除组织</button>
+      </view>
+    </view>
+  </view>
+</view>

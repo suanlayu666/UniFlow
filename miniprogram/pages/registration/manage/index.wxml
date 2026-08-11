@@ -1,0 +1,135 @@
+<!--pages/registration/manage/index.wxml-->
+<view class="container">
+  <view class="green-header">
+    <view class="header-row">
+      <view class="header-left">
+        <text class="header-title">报名审核</text>
+        <text class="header-sub">{{activityTitle}}</text>
+      </view>
+      <view class="btn-export" bindtap="onExportTap">
+        <view class="icon icon-sm"><image src="/images/svg/share.svg" mode="aspectFit"/></view>
+        <text class="export-text">导出</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 状态Tab -->
+  <view class="sub-tabs">
+    <view class="sub-tab {{activeTab === 'pending' ? 'active' : ''}}" bindtap="onTabChange" data-tab="pending">
+      待审核
+      <text wx:if="{{pendingList.length > 0}}" class="tab-badge">{{pendingList.length}}</text>
+    </view>
+    <view class="sub-tab {{activeTab === 'approved' ? 'active' : ''}}" bindtap="onTabChange" data-tab="approved">已通过</view>
+    <view class="sub-tab {{activeTab === 'rejected' ? 'active' : ''}}" bindtap="onTabChange" data-tab="rejected">已拒绝</view>
+  </view>
+
+  <!-- 待审核列表 -->
+  <view wx:if="{{activeTab === 'pending'}}" class="reg-list">
+    <view wx:if="{{pendingList.length === 0}}" class="empty-state">
+      <view class="icon icon-xl"><image src="/images/svg/check.svg" mode="aspectFit"/></view>
+      <text class="empty-text">暂无待审核报名</text>
+    </view>
+    <view wx:for="{{pendingList}}" wx:key="_id" class="reg-card">
+      <!-- 单人报名 -->
+      <block wx:if="{{item.type === 'single' || !item.type}}">
+        <view class="reg-info">
+          <!-- 自定义字段显示 -->
+          <view wx:for="{{item.customDataList}}" wx:for-item="field" wx:key="key" class="custom-field-item">
+            <text class="custom-field-label">{{field.label}}：</text>
+            <text class="custom-field-value">{{field.value}}</text>
+          </view>
+          <text class="reg-time">申请时间：{{item.applyTime}}</text>
+        </view>
+      </block>
+      <!-- 多人组队 -->
+      <block wx:if="{{item.type === 'team'}}">
+        <view class="reg-info">
+          <view class="team-header">
+            <view class="icon icon-sm"><image src="/images/svg/users.svg" mode="aspectFit"/></view>
+            <text class="team-name">{{item.teamName || '未命名队伍'}}</text>
+            <text class="team-count">{{item.members.length}}人</text>
+          </view>
+          <view class="member-list">
+            <view wx:for="{{item.members}}" wx:for-item="member" wx:for-index="memberIdx" wx:key="index" class="member-item">
+              <text class="member-title">队员{{memberIdx + 1}}{{memberIdx === 0 ? '（队长）' : ''}}</text>
+              <!-- 队员自定义字段 -->
+              <view wx:for="{{member.customDataList}}" wx:for-item="field" wx:key="key" class="custom-field-item">
+                <text class="custom-field-label">{{field.label}}：</text>
+                <text class="custom-field-value">{{field.value}}</text>
+              </view>
+            </view>
+          </view>
+          <text class="reg-time">申请时间：{{item.applyTime}}</text>
+        </view>
+      </block>
+      <view class="reg-actions">
+        <button class="btn-approve" data-id="{{item._id}}" bindtap="onApprove">通过</button>
+        <button class="btn-reject" data-id="{{item._id}}" bindtap="onReject">拒绝</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 已通过列表 -->
+  <view wx:if="{{activeTab === 'approved'}}" class="reg-list">
+    <view wx:if="{{approvedList.length === 0}}" class="empty-state">
+      <view class="icon icon-xl"><image src="/images/svg/clipboard.svg" mode="aspectFit"/></view>
+      <text class="empty-text">暂无已通过记录</text>
+    </view>
+    <view wx:for="{{approvedList}}" wx:key="_id" class="reg-card">
+      <!-- 单人报名 -->
+      <block wx:if="{{item.type === 'single' || !item.type}}">
+        <view class="reg-info">
+          <view wx:for="{{item.customDataList}}" wx:for-item="field" wx:key="key" class="custom-field-item">
+            <text class="custom-field-label">{{field.label}}：</text>
+            <text class="custom-field-value">{{field.value}}</text>
+          </view>
+          <text class="reg-time">通过时间：{{item.reviewTime}}</text>
+        </view>
+      </block>
+      <!-- 多人组队 -->
+      <block wx:if="{{item.type === 'team'}}">
+        <view class="reg-info">
+          <view class="team-header">
+            <view class="icon icon-sm"><image src="/images/svg/users.svg" mode="aspectFit"/></view>
+            <text class="team-name">{{item.teamName || '未命名队伍'}}</text>
+            <text class="team-count">{{item.members.length}}人</text>
+          </view>
+          <text class="reg-time">通过时间：{{item.reviewTime}}</text>
+        </view>
+      </block>
+      <view class="reg-status approved">已通过</view>
+    </view>
+  </view>
+
+  <!-- 已拒绝列表 -->
+  <view wx:if="{{activeTab === 'rejected'}}" class="reg-list">
+    <view wx:if="{{rejectedList.length === 0}}" class="empty-state">
+      <view class="icon icon-xl"><image src="/images/svg/clipboard.svg" mode="aspectFit"/></view>
+      <text class="empty-text">暂无已拒绝记录</text>
+    </view>
+    <view wx:for="{{rejectedList}}" wx:key="_id" class="reg-card">
+      <!-- 单人报名 -->
+      <block wx:if="{{item.type === 'single' || !item.type}}">
+        <view class="reg-info">
+          <view wx:for="{{item.customDataList}}" wx:for-item="field" wx:key="key" class="custom-field-item">
+            <text class="custom-field-label">{{field.label}}：</text>
+            <text class="custom-field-value">{{field.value}}</text>
+          </view>
+          <text class="reg-time">拒绝时间：{{item.reviewTime}}</text>
+        </view>
+      </block>
+      <!-- 多人组队 -->
+      <block wx:if="{{item.type === 'team'}}">
+        <view class="reg-info">
+          <view class="team-header">
+            <view class="icon icon-sm"><image src="/images/svg/users.svg" mode="aspectFit"/></view>
+            <text class="team-name">{{item.teamName || '未命名队伍'}}</text>
+            <text class="team-count">{{item.members.length}}人</text>
+          </view>
+          <text class="reg-time">拒绝时间：{{item.reviewTime}}</text>
+        </view>
+      </block>
+      <view class="reg-status rejected">已拒绝</view>
+    </view>
+  </view>
+</view>

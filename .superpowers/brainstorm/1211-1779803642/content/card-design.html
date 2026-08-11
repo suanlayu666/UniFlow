@@ -1,0 +1,180 @@
+<h2>视觉规范确认：卡片设计与页面布局</h2>
+<p class="subtitle">基于你的配色/布局指令落地</p>
+
+<div class="section">
+  <h3>🎨 设计令牌</h3>
+  <div style="display:flex; gap:16px; flex-wrap:wrap;">
+    <div style="flex:1; min-width:120px; background:#F7F8FA; border-radius:8px; padding:16px; text-align:center;">
+      <div style="width:40px; height:40px; background:#F7F8FA; border-radius:8px; border:1px solid #ddd; margin:0 auto 8px;"></div>
+      <span style="font-size:11px;">背景 #F7F8FA</span>
+    </div>
+    <div style="flex:1; min-width:120px; background:#fff; border-radius:8px; padding:16px; text-align:center; border:1px solid #e8e8e8;">
+      <div style="width:40px; height:40px; background:#FFFFFF; border-radius:8px; border:1px solid #ddd; margin:0 auto 8px;"></div>
+      <span style="font-size:11px;">卡片 #FFFFFF</span>
+    </div>
+    <div style="flex:1; min-width:120px; background:#fff; border-radius:8px; padding:16px; text-align:center;">
+      <div style="width:40px; height:40px; background:#008252; border-radius:8px; margin:0 auto 8px;"></div>
+      <span style="font-size:11px;">主题色 #008252</span>
+    </div>
+    <div style="flex:1; min-width:120px; background:#fff; border-radius:8px; padding:16px; text-align:center;">
+      <div style="font-size:24px; margin-bottom:4px;">12px</div>
+      <span style="font-size:11px;">全局圆角</span>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="margin-top:24px;">
+  <h3>📱 首页瀑布流 · 实际效果模拟</h3>
+  <div style="background:#F7F8FA; border-radius:12px; padding:16px;">
+    <div style="text-align:center; color:#333; font-weight:bold; font-size:14px; margin-bottom:12px;">SCMU 校园活动</div>
+
+    <!-- 双列瀑布流 -->
+    <div style="display:flex; gap:10px;">
+      <!-- 左列 -->
+      <div style="flex:1; display:flex; flex-direction:column; gap:10px;">
+        <!-- 卡片1 -->
+        <div style="background:#FFFFFF; border-radius:12px; overflow:hidden;">
+          <div style="height:100px; background:linear-gradient(135deg, #e8f5e9, #c8e6c9); display:flex; align-items:center; justify-content:center; color:#008252; font-size:11px;">活动封面图</div>
+          <div style="padding:10px;">
+            <div style="font-size:13px; font-weight:600; line-height:1.4; margin-bottom:6px; display:-webkit-box; -webkit-line-clamp:2; overflow:hidden;">计科文化节 · AI 校园体验日</div>
+            <div style="font-size:10px; color:#999; margin-bottom:6px;">
+              <div>📅 5/30 14:00</div>
+              <div>📍 学术会堂</div>
+            </div>
+            <div style="display:flex; gap:4px; flex-wrap:wrap;">
+              <span style="background:#e8f5e9; color:#008252; padding:1px 6px; border-radius:4px; font-size:9px;">科技</span>
+              <span style="background:#e8f5e9; color:#008252; padding:1px 6px; border-radius:4px; font-size:9px;">创新学分</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; font-size:9px; color:#bbb;">
+              <span>计算机协会</span>
+              <span>👁 230 · ❤ 45</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片3 -->
+        <div style="background:#FFFFFF; border-radius:12px; overflow:hidden;">
+          <div style="height:130px; background:linear-gradient(135deg, #fce4ec, #f8bbd9); display:flex; align-items:center; justify-content:center; color:#c2185b; font-size:11px;">活动封面图</div>
+          <div style="padding:10px;">
+            <div style="font-size:13px; font-weight:600; line-height:1.4; margin-bottom:6px;">民族文化交流节暨社团嘉年华</div>
+            <div style="font-size:10px; color:#999; margin-bottom:6px;">
+              <div>📅 6/5-6/6</div>
+              <div>📍 南湖操场</div>
+            </div>
+            <div style="display:flex; gap:4px; flex-wrap:wrap;">
+              <span style="background:#e8f5e9; color:#008252; padding:1px 6px; border-radius:4px; font-size:9px;">文艺</span>
+              <span style="background:#e8f5e9; color:#008252; padding:1px 6px; border-radius:4px; font-size:9px;">社团</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; font-size:9px; color:#bbb;">
+              <span>校学生会</span>
+              <span>👁 1.2k · ❤ 89</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右列 -->
+      <div style="flex:1; display:flex; flex-direction:column; gap:10px;">
+        <!-- 卡片2 -->
+        <div style="background:#FFFFFF; border-radius:12px; overflow:hidden;">
+          <div style="height:130px; background:linear-gradient(135deg, #e3f2fd, #bbdefb); display:flex; align-items:center; justify-content:center; color:#1565c0; font-size:11px;">活动封面图</div>
+          <div style="padding:10px;">
+            <div style="font-size:13px; font-weight:600; line-height:1.4; margin-bottom:6px;">法学院模拟法庭公开赛</div>
+            <div style="font-size:10px; color:#999; margin-bottom:6px;">
+              <div>📅 6/2 9:00</div>
+              <div>📍 模拟法庭</div>
+            </div>
+            <div style="display:flex; gap:4px; flex-wrap:wrap;">
+              <span style="background:#e8f5e9; color:#008252; padding:1px 6px; border-radius:4px; font-size:9px;">学术</span>
+              <span style="background:#e8f5e9; color:#008252; padding:1px 6px; border-radius:4px; font-size:9px;">竞赛</span>
+              <span style="background:#e8f5e9; color:#008252; padding:1px 6px; border-radius:4px; font-size:9px;">必修</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; font-size:9px; color:#bbb;">
+              <span>法学院学生会</span>
+              <span>👁 560 · ❤ 72</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片4 -->
+        <div style="background:#FFFFFF; border-radius:12px; overflow:hidden;">
+          <div style="height:100px; background:linear-gradient(135deg, #fff3e0, #ffe0b2); display:flex; align-items:center; justify-content:center; color:#e65100; font-size:11px;">活动封面图</div>
+          <div style="padding:10px;">
+            <div style="font-size:13px; font-weight:600; line-height:1.4; margin-bottom:6px;">荧光夜跑公益挑战赛</div>
+            <div style="font-size:10px; color:#999; margin-bottom:6px;">
+              <div>📅 5/31 19:00</div>
+              <div>📍 南湖操场</div>
+            </div>
+            <div style="display:flex; gap:4px; flex-wrap:wrap;">
+              <span style="background:#e8f5e9; color:#008252; padding:1px 6px; border-radius:4px; font-size:9px;">体育</span>
+              <span style="background:#e8f5e9; color:#008252; padding:1px 6px; border-radius:4px; font-size:9px;">公益</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; font-size:9px; color:#bbb;">
+              <span>青年志愿者协会</span>
+              <span>👁 890 · ❤ 156</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="margin-top:24px;">
+  <h3>🟢 交互态规范</h3>
+  <div class="split">
+    <div class="mockup">
+      <div class="mockup-header">按钮状态</div>
+      <div class="mockup-body" style="padding:16px; font-size:12px;">
+        <div style="margin-bottom:8px;">
+          <span style="font-size:10px; color:#999;">主按钮（填充）</span>
+          <div style="background:#008252; color:#fff; padding:8px 20px; border-radius:12px; text-align:center; margin-top:4px;">立即报名</div>
+        </div>
+        <div style="margin-bottom:8px;">
+          <span style="font-size:10px; color:#999;">次按钮（描边）</span>
+          <div style="border:1px solid #008252; color:#008252; padding:8px 20px; border-radius:12px; text-align:center; margin-top:4px;">收藏</div>
+        </div>
+        <div>
+          <span style="font-size:10px; color:#999;">禁用态</span>
+          <div style="background:#e8e8e8; color:#bbb; padding:8px 20px; border-radius:12px; text-align:center; margin-top:4px;">报名已截止</div>
+        </div>
+      </div>
+    </div>
+    <div class="mockup">
+      <div class="mockup-header">标签状态</div>
+      <div class="mockup-body" style="padding:16px; font-size:12px;">
+        <div style="margin-bottom:12px;">
+          <span style="font-size:10px; color:#999;">默认态</span>
+          <div style="display:flex; gap:6px; margin-top:4px;">
+            <span style="background:#f5f5f5; color:#666; padding:4px 10px; border-radius:12px; font-size:11px;">全部</span>
+            <span style="background:#f5f5f5; color:#666; padding:4px 10px; border-radius:12px; font-size:11px;">科技</span>
+            <span style="background:#f5f5f5; color:#666; padding:4px 10px; border-radius:12px; font-size:11px;">讲座</span>
+          </div>
+        </div>
+        <div>
+          <span style="font-size:10px; color:#999;">选中态（仅此一处用主题色填充）</span>
+          <div style="display:flex; gap:6px; margin-top:4px;">
+            <span style="background:#008252; color:#fff; padding:4px 10px; border-radius:12px; font-size:11px;">全部</span>
+            <span style="background:#f5f5f5; color:#666; padding:4px 10px; border-radius:12px; font-size:11px;">科技</span>
+            <span style="background:#f5f5f5; color:#666; padding:4px 10px; border-radius:12px; font-size:11px;">讲座</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="margin-top:24px;">
+  <h3>📋 设计原则检查清单</h3>
+  <div style="background:#fff; border-radius:12px; padding:16px; font-size:13px; line-height:2;">
+    ✅ 大面积留白，背景 #F7F8FA + 卡片 #FFFFFF<br/>
+    ✅ 主题色 #008252 仅用于激活态 / 关键按钮 / 主标签<br/>
+    ✅ 卡片圆角 12px，弹窗圆角 12px<br/>
+    ✅ 首页瀑布流双列布局<br/>
+    ✅ 卡片内信息排布清晰：封面图 → 标题 → 时间地点 → 标签 → 组织+热度<br/>
+    ✅ 所有图标配有文字说明，零学习成本<br/>
+    ✅ 无复杂装饰，无毛玻璃，无渐变动画<br/>
+  </div>
+</div>
+
+<p class="subtitle" style="margin-top: 24px;">👆 这个视觉落地效果是否符合你的预期？确认后我们进入开发阶段规划。</p>

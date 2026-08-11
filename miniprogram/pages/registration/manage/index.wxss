@@ -1,0 +1,135 @@
+.green-header { background: #008252; padding: 20rpx 32rpx 40rpx; }
+.header-row { display: flex; justify-content: space-between; align-items: center; }
+.header-left { flex: 1; }
+.header-title { display: block; font-size: 40rpx; font-weight: 600; color: #FFFFFF; }
+.header-sub { display: block; font-size: 24rpx; color: rgba(255,255,255,0.8); margin-top: 8rpx; }
+
+.btn-export {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  background: rgba(255,255,255,0.2);
+  padding: 12rpx 24rpx;
+  border-radius: 32rpx;
+}
+
+.export-icon {
+  font-size: 28rpx;
+}
+
+.export-text {
+  font-size: 26rpx;
+  color: #FFFFFF;
+}
+
+.sub-tabs { display: flex; background: #FFFFFF; padding: 0 32rpx; border-bottom: 1rpx solid #EEEEEE; }
+.sub-tab { flex: 1; text-align: center; padding: 24rpx 0; font-size: 28rpx; color: #666; position: relative; }
+.sub-tab.active { color: #008252; font-weight: 600; }
+.sub-tab.active::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 48rpx; height: 4rpx; background: #008252; border-radius: 2rpx; }
+.tab-badge { display: inline-block; background: #FF4D4F; color: #FFFFFF; font-size: 20rpx; min-width: 32rpx; height: 32rpx; line-height: 32rpx; border-radius: 16rpx; text-align: center; margin-left: 8rpx; padding: 0 8rpx; }
+
+.reg-list { padding: 24rpx 32rpx; }
+.reg-card { background: #FFFFFF; border-radius: 12rpx; padding: 24rpx; margin-bottom: 20rpx; box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.04); }
+.reg-info { margin-bottom: 20rpx; }
+.reg-name { display: block; font-size: 32rpx; font-weight: 600; color: #333; margin-bottom: 8rpx; }
+.reg-detail { display: block; font-size: 26rpx; color: #666; margin-bottom: 4rpx; }
+.reg-time { display: block; font-size: 24rpx; color: #999; margin-top: 8rpx; }
+
+.reg-actions { display: flex; gap: 20rpx; }
+.btn-approve { flex: 1; background: #008252; color: #FFFFFF; border-radius: 8rpx; font-size: 28rpx; padding: 16rpx 0; line-height: 1.5; }
+.btn-approve::after { border: none; }
+.btn-reject { flex: 1; background: #FFFFFF; color: #FF4D4F; border: 2rpx solid #FF4D4F; border-radius: 8rpx; font-size: 28rpx; padding: 16rpx 0; line-height: 1.5; }
+.btn-reject::after { border: none; }
+
+.reg-status { display: inline-block; padding: 8rpx 24rpx; border-radius: 8rpx; font-size: 24rpx; }
+.reg-status.approved { background: #E6F9EE; color: #008252; }
+.reg-status.rejected { background: #FFF1F0; color: #FF4D4F; }
+
+.empty-state { display: flex; flex-direction: column; align-items: center; padding: 120rpx 0; }
+.empty-icon { font-size: 80rpx; margin-bottom: 20rpx; }
+.empty-text { font-size: 28rpx; color: #999; }
+
+/* 自定义字段 */
+.reg-custom {
+  margin-top: 8rpx;
+  padding: 8rpx 12rpx;
+  background: #F5F5F5;
+  border-radius: 8rpx;
+}
+
+.reg-custom-text {
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* 多人组队 */
+.team-header {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 12rpx;
+}
+
+.team-icon {
+  font-size: 28rpx;
+}
+
+.team-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.team-count {
+  font-size: 24rpx;
+  color: #008252;
+  background: #E6F9EE;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+}
+
+.member-list {
+  padding-left: 40rpx;
+}
+
+.member-item {
+  margin-bottom: 8rpx;
+}
+
+.member-name {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #333;
+  margin-right: 12rpx;
+}
+
+.member-detail {
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* 自定义字段显示 */
+.custom-field-item {
+  display: flex;
+  margin-bottom: 8rpx;
+}
+
+.custom-field-label {
+  font-size: 26rpx;
+  color: #999;
+  min-width: 120rpx;
+}
+
+.custom-field-value {
+  font-size: 26rpx;
+  color: #333;
+  flex: 1;
+}
+
+.member-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8rpx;
+  display: block;
+}

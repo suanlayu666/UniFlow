@@ -1,0 +1,66 @@
+<!--pages/profile/edit/index.wxml-->
+<view class="container">
+  <view class="green-header">
+    <text class="header-title">编辑资料</text>
+    <text class="header-sub">完善个人信息</text>
+  </view>
+
+  <view class="form-section">
+    <view class="form-item">
+      <text class="form-label">身份类型</text>
+      <view class="identity-selector">
+        <view
+          class="identity-option {{identity === 'student' ? 'active' : ''}}"
+          bindtap="onIdentityChange"
+          data-identity="student"
+        >
+          <view class="icon icon-sm"><image src="/images/svg/user.svg" mode="aspectFit"/></view>
+          <text>学生</text>
+        </view>
+        <view
+          class="identity-option {{identity === 'teacher' ? 'active' : ''}}"
+          bindtap="onIdentityChange"
+          data-identity="teacher"
+        >
+          <view class="icon icon-sm"><image src="/images/svg/org.svg" mode="aspectFit"/></view>
+          <text>教师</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">姓名 *</text>
+      <input class="form-input" placeholder="请输入真实姓名" value="{{studentName}}" bindinput="onNameInput"/>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">昵称</text>
+      <input class="form-input" placeholder="选填，展示用" value="{{nickName}}" bindinput="onNickInput"/>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">{{identity === 'teacher' ? '工号' : '学号'}} *</text>
+      <input class="form-input" placeholder="{{identity === 'teacher' ? '请输入工号' : '请输入学号'}}" value="{{studentId}}" bindinput="onIdInput"/>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">学院 *</text>
+      <picker range="{{colleges}}" value="{{collegeIndex}}" bindchange="onCollegeChange">
+        <view class="form-picker">
+          <text wx:if="{{college}}">{{college}}</text>
+          <text wx:else class="picker-placeholder">请选择学院</text>
+          <text class="picker-arrow">▾</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">手机号 *</text>
+      <input class="form-input" placeholder="请输入手机号" type="number" maxlength="11" value="{{phone}}" bindinput="onPhoneInput"/>
+    </view>
+  </view>
+
+  <button class="btn-save" bindtap="onSubmit" disabled="{{submitting}}">
+    {{submitting ? '保存中...' : '保存'}}
+  </button>
+</view>

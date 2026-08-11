@@ -1,0 +1,97 @@
+<!--pages/my-events/index.wxml-->
+<view class="container">
+  <!-- 绿色头部 -->
+  <view class="green-header">
+    <text class="header-title">我的活动</text>
+    <text class="header-sub">已报名和已收藏的活动</text>
+  </view>
+
+  <!-- 子Tab切换 -->
+  <view class="sub-tabs">
+    <view
+      class="sub-tab {{activeTab === 'registered' ? 'active' : ''}}"
+      bindtap="onTabChange"
+      data-tab="registered"
+    >已报名</view>
+    <view
+      class="sub-tab {{activeTab === 'favorited' ? 'active' : ''}}"
+      bindtap="onTabChange"
+      data-tab="favorited"
+    >已收藏</view>
+  </view>
+
+  <!-- 已报名列表 -->
+  <view wx:if="{{activeTab === 'registered'}}" class="event-list">
+    <view wx:if="{{registeredList.length === 0 && !loading}}" class="empty-state">
+      <view class="icon icon-xl"><image src="/images/svg/clipboard.svg" mode="aspectFit"/></view>
+      <text class="empty-text">还没有报名任何活动</text>
+      <text class="empty-hint">去首页看看有什么感兴趣的活动吧</text>
+    </view>
+
+    <view
+      wx:for="{{registeredList}}"
+      wx:key="_id"
+      class="event-card"
+      data-id="{{item.activityId}}"
+      bindtap="onCardTap"
+    >
+      <view class="event-card-header">
+        <text class="event-card-title">{{item.title}}</text>
+        <view class="status-tag status-{{item.regStatus}}">
+          {{item.regStatus === 'pending' ? '待审核' : item.regStatus === 'approved' ? '已通过' : '已拒绝'}}
+        </view>
+      </view>
+      <!-- 多人组队显示队伍信息 -->
+      <view wx:if="{{item.type === 'team'}}" class="event-card-team">
+        <view class="team-info-row">
+          <view class="icon icon-sm"><image src="/images/svg/users.svg" mode="aspectFit"/></view>
+          <text class="team-info">{{item.teamName || '未命名队伍'}} · {{item.members.length}}人</text>
+        </view>
+      </view>
+      <view class="event-card-meta">
+        <view class="icon icon-sm"><image src="/images/svg/calendar.svg" mode="aspectFit"/></view>
+        <text class="meta-text">{{item.startTime}}</text>
+      </view>
+      <view class="event-card-meta">
+        <view class="icon icon-sm"><image src="/images/svg/location.svg" mode="aspectFit"/></view>
+        <text class="meta-text">{{item.location}}</text>
+      </view>
+      <view class="event-card-meta">
+        <view class="icon icon-sm"><image src="/images/svg/org.svg" mode="aspectFit"/></view>
+        <text class="meta-text">{{item.orgName}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 已收藏列表 -->
+  <view wx:if="{{activeTab === 'favorited'}}" class="event-list">
+    <view wx:if="{{favoritedList.length === 0 && !loading}}" class="empty-state">
+      <view class="icon icon-xl"><image src="/images/svg/heart.svg" mode="aspectFit"/></view>
+      <text class="empty-text">还没有收藏任何活动</text>
+      <text class="empty-hint">浏览活动时点击收藏即可</text>
+    </view>
+
+    <view
+      wx:for="{{favoritedList}}"
+      wx:key="_id"
+      class="event-card"
+      data-id="{{item._id}}"
+      bindtap="onCardTap"
+    >
+      <view class="event-card-header">
+        <text class="event-card-title">{{item.title}}</text>
+      </view>
+      <view class="event-card-meta">
+        <view class="icon icon-sm"><image src="/images/svg/calendar.svg" mode="aspectFit"/></view>
+        <text class="meta-text">{{item.startTime}}</text>
+      </view>
+      <view class="event-card-meta">
+        <view class="icon icon-sm"><image src="/images/svg/location.svg" mode="aspectFit"/></view>
+        <text class="meta-text">{{item.location}}</text>
+      </view>
+      <view class="event-card-tags">
+        <text wx:for="{{item.tags}}" wx:key="*this" wx:for-item="tag" class="tag tag-sm">{{tag}}</text>
+      </view>
+    </view>
+  </view>
+</view>

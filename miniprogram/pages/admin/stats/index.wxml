@@ -1,0 +1,110 @@
+<!--pages/admin/stats/index.wxml-->
+<view class="container">
+  <view class="green-header">
+    <text class="header-title">数据统计</text>
+    <text class="header-sub">平台运营数据详情</text>
+  </view>
+
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading-state">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <block wx:else>
+    <!-- 用户统计 -->
+    <view class="section">
+      <view class="section-title">
+        <view class="icon"><image src="/images/svg/users.svg" mode="aspectFit"/></view>
+        <text>用户统计</text>
+      </view>
+      <view class="stats-grid">
+        <view class="stat-card">
+          <text class="stat-num">{{stats.users.total}}</text>
+          <text class="stat-label">总用户</text>
+        </view>
+        <view class="stat-card">
+          <text class="stat-num">{{stats.users.students}}</text>
+          <text class="stat-label">学生</text>
+        </view>
+        <view class="stat-card">
+          <text class="stat-num">{{stats.users.orgs}}</text>
+          <text class="stat-label">组织</text>
+        </view>
+        <view class="stat-card">
+          <text class="stat-num">{{stats.users.admins}}</text>
+          <text class="stat-label">管理员</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 活动统计 -->
+    <view class="section">
+      <view class="section-title">
+        <view class="icon"><image src="/images/svg/target.svg" mode="aspectFit"/></view>
+        <text>活动统计</text>
+      </view>
+      <view class="stats-grid">
+        <view class="stat-card">
+          <text class="stat-num">{{stats.activities.total}}</text>
+          <text class="stat-label">总活动</text>
+        </view>
+        <view class="stat-card">
+          <text class="stat-num">{{stats.activities.open}}</text>
+          <text class="stat-label">进行中</text>
+        </view>
+        <view class="stat-card">
+          <text class="stat-num">{{stats.activities.closed}}</text>
+          <text class="stat-label">已结束</text>
+        </view>
+        <view class="stat-card">
+          <text class="stat-num">{{stats.activities.cancelled}}</text>
+          <text class="stat-label">已取消</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 报名统计 -->
+    <view class="section">
+      <view class="section-title">
+        <view class="icon"><image src="/images/svg/clipboard.svg" mode="aspectFit"/></view>
+        <text>报名统计</text>
+      </view>
+      <view class="stats-grid">
+        <view class="stat-card">
+          <text class="stat-num">{{stats.registrations.total}}</text>
+          <text class="stat-label">总报名</text>
+        </view>
+        <view class="stat-card">
+          <text class="stat-num">{{stats.registrations.pending}}</text>
+          <text class="stat-label">待审核</text>
+        </view>
+        <view class="stat-card">
+          <text class="stat-num">{{stats.registrations.approved}}</text>
+          <text class="stat-label">已通过</text>
+        </view>
+        <view class="stat-card">
+          <text class="stat-num">{{stats.registrations.rejected}}</text>
+          <text class="stat-label">已拒绝</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 组织认证统计 -->
+    <view class="section">
+      <view class="section-title">
+        <view class="icon"><image src="/images/svg/org.svg" mode="aspectFit"/></view>
+        <text>组织认证</text>
+      </view>
+      <view class="stats-grid">
+        <view class="stat-card">
+          <text class="stat-num">{{stats.orgApplications.total}}</text>
+          <text class="stat-label">总申请</text>
+        </view>
+        <view class="stat-card">
+          <text class="stat-num">{{stats.orgApplications.pending}}</text>
+          <text class="stat-label">待审核</text>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>

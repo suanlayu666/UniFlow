@@ -1,0 +1,220 @@
+<!--pages/activity/create/index.wxml-->
+<view class="container">
+  <view class="green-header">
+    <text class="header-title">发布活动</text>
+    <text class="header-sub">填写活动信息</text>
+  </view>
+
+  <view class="form-section">
+    <view class="form-item">
+      <text class="form-label">活动名称 *</text>
+      <input class="form-input" placeholder="请输入活动名称" value="{{title}}" bindinput="onTitleInput"/>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">活动封面</text>
+      <view class="upload-area" bindtap="onChooseCover">
+        <image wx:if="{{coverImage}}" src="{{coverImage}}" mode="aspectFill" class="cover-preview"/>
+        <block wx:else>
+          <text class="upload-icon">📷</text>
+          <text class="upload-text">点击上传封面图</text>
+        </block>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">活动标签 *（可多选）</text>
+      <view class="tag-select">
+        <text
+          wx:for="{{allTags}}"
+          wx:key="*this"
+          class="tag-option {{selectedTagsMap[item] ? 'selected' : ''}}"
+          data-tag="{{item}}"
+          bindtap="onTagTap"
+        >{{item}}</text>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">所属学院</text>
+      <picker range="{{colleges}}" value="{{collegeIndex}}" bindchange="onCollegeChange">
+        <view class="picker-box">
+          <text>{{colleges[collegeIndex]}}</text>
+          <text class="picker-arrow">▾</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">活动时间 *</text>
+      <view class="time-row">
+        <picker mode="date" value="{{startDate}}" bindchange="onStartDateChange">
+          <view class="picker-box">{{startDate || '开始日期'}}</view>
+        </picker>
+        <picker mode="time" value="{{startTime}}" bindchange="onStartTimeChange">
+          <view class="picker-box time-picker">{{startTime}}</view>
+        </picker>
+        <text class="time-sep">至</text>
+        <picker mode="date" value="{{endDate}}" bindchange="onEndDateChange">
+          <view class="picker-box">{{endDate || '结束日期'}}</view>
+        </picker>
+        <picker mode="time" value="{{endTime}}" bindchange="onEndTimeChange">
+          <view class="picker-box time-picker">{{endTime}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">活动地点 *</text>
+      <input class="form-input" placeholder="请输入活动地点" value="{{location}}" bindinput="onLocationInput"/>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">报名截止时间 *</text>
+      <view class="time-row">
+        <picker mode="date" value="{{deadlineDate}}" bindchange="onDeadlineDateChange">
+          <view class="picker-box">{{deadlineDate || '截止日期'}}</view>
+        </picker>
+        <picker mode="time" value="{{deadlineTime}}" bindchange="onDeadlineTimeChange">
+          <view class="picker-box time-picker">{{deadlineTime}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">最大人数（0=不限）</text>
+      <input class="form-input" type="number" placeholder="0" value="{{maxParticipants}}" bindinput="onMaxInput"/>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">活动详情 *</text>
+      <textarea class="form-textarea" placeholder="请详细描述活动内容..." maxlength="2000" value="{{description}}" bindinput="onDescInput"/>
+    </view>
+  </view>
+
+  <!-- 报名配置 -->
+  <view class="form-section">
+    <view class="section-header">
+      <text class="section-title">报名配置</text>
+    </view>
+
+    <!-- 报名方式选择 -->
+    <view class="form-item">
+      <text class="form-label">报名方式</text>
+      <view class="type-selector">
+        <view
+          class="type-option {{registrationType === 'single' ? 'active' : ''}}"
+          bindtap="onTypeChange"
+          data-type="single"
+        >
+          <view class="icon"><image src="/images/svg/user.svg" mode="aspectFit"/></view>
+          <text class="type-text">单人报名</text>
+        </view>
+        <view
+          class="type-option {{registrationType === 'team' ? 'active' : ''}}"
+          bindtap="onTypeChange"
+          data-type="team"
+        >
+          <view class="icon"><image src="/images/svg/users.svg" mode="aspectFit"/></view>
+          <text class="type-text">多人组队</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 队伍配置（多人模式显示） -->
+    <view wx:if="{{registrationType === 'team'}}" class="team-config">
+      <view class="form-item">
+        <text class="form-label">队伍人数限制</text>
+        <view class="team-size-row">
+          <text>最少</text>
+          <input class="size-input" type="number" value="{{teamConfig.minMembers}}" bindinput="onMinMembersInput"/>
+          <text>人</text>
+          <text class="size-sep">至</text>
+          <text>最多</text>
+          <input class="size-input" type="number" value="{{teamConfig.maxMembers}}" bindinput="onMaxMembersInput"/>
+          <text>人</text>
+        </view>
+      </view>
+      <view class="form-item">
+        <view class="checkbox-row" bindtap="onToggleTeamName">
+          <view class="checkbox {{teamConfig.allowTeamName ? 'checked' : ''}}">
+            <text wx:if="{{teamConfig.allowTeamName}}">✓</text>
+          </view>
+          <text>允许填写队伍名称</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 自定义字段 -->
+    <view class="custom-fields-section">
+      <view class="section-header">
+        <text class="section-title">自定义信息</text>
+        <view class="btn-add-field" bindtap="onAddField">
+          <text>+ 添加字段</text>
+        </view>
+      </view>
+
+      <view wx:if="{{customFields.length === 0}}" class="empty-fields">
+        <text class="empty-fields-text">暂无自定义字段</text>
+        <text class="empty-fields-hint">点击上方按钮添加需要收集的信息</text>
+      </view>
+
+      <view wx:for="{{customFields}}" wx:key="key" class="field-card">
+        <view class="field-header">
+          <text class="field-index">字段{{index + 1}}</text>
+          <view class="btn-delete-field" data-index="{{index}}" bindtap="onDeleteField">
+            <text>删除</text>
+          </view>
+        </view>
+        <view class="field-body">
+          <view class="field-row">
+            <text class="field-label">字段名称</text>
+            <input class="field-input" placeholder="如：指导老师" value="{{item.label}}" data-index="{{index}}" data-field="label" bindinput="onFieldInput"/>
+          </view>
+          <view class="field-row">
+            <text class="field-label">字段类型</text>
+            <picker range="{{fieldTypes}}" range-key="label" value="{{item.typeIndex}}" data-index="{{index}}" bindchange="onFieldTypeChange">
+              <view class="picker-box field-picker">
+                <text>{{fieldTypes[item.typeIndex].label}}</text>
+                <text class="picker-arrow">▾</text>
+              </view>
+            </picker>
+          </view>
+          <!-- 单选/多选需要填写选项 -->
+          <view wx:if="{{item.type === 'radio' || item.type === 'checkbox'}}" class="field-row">
+            <text class="field-label">选项（逗号分隔）</text>
+            <input class="field-input" placeholder="如：前端,后端,设计" value="{{item.optionsStr}}" data-index="{{index}}" bindinput="onFieldOptionsInput"/>
+          </view>
+          <view class="field-row">
+            <view class="checkbox-row" data-index="{{index}}" bindtap="onToggleFieldRequired">
+              <view class="checkbox {{item.required ? 'checked' : ''}}">
+                <text wx:if="{{item.required}}">✓</text>
+              </view>
+              <text>必填</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 签到配置 -->
+  <view class="form-section">
+    <view class="section-header">
+      <text class="section-title">签到设置</text>
+    </view>
+    <view class="form-item">
+      <view class="checkbox-row" bindtap="onToggleCheckIn">
+        <view class="checkbox {{checkInEnabled ? 'checked' : ''}}">
+          <text wx:if="{{checkInEnabled}}">✓</text>
+        </view>
+        <text>开启签到功能</text>
+      </view>
+      <text class="form-hint">开启后可生成签到口令，参与者输入口令完成签到</text>
+    </view>
+  </view>
+
+  <button class="btn-publish" bindtap="onSubmit" disabled="{{submitting}}">
+    {{submitting ? '发布中...' : '发布活动'}}
+  </button>
+</view>

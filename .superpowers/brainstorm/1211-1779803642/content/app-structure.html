@@ -1,0 +1,195 @@
+<h2>小程序整体结构 &amp; 四个主页面布局</h2>
+<p class="subtitle">确认页面结构和导航逻辑是否满足预期</p>
+
+<div class="section">
+  <h3>📱 应用导航结构</h3>
+  <div class="mockup">
+    <div class="mockup-header">底部 TabBar（4个Tab）</div>
+    <div class="mockup-body">
+      <div style="display:flex; gap:12px; justify-content:center; padding:20px; background:#f8f8f8; border-radius:8px;">
+        <div style="text-align:center; padding:12px 20px; background:#1677ff; color:#fff; border-radius:12px; font-size:14px; font-weight:bold;">🏠<br/>首页</div>
+        <div style="text-align:center; padding:12px 20px; background:#f0f0f0; color:#333; border-radius:12px; font-size:14px;">🔍<br/>分类</div>
+        <div style="text-align:center; padding:12px 20px; background:#f0f0f0; color:#333; border-radius:12px; font-size:14px;">🔔<br/>消息</div>
+        <div style="text-align:center; padding:12px 20px; background:#f0f0f0; color:#333; border-radius:12px; font-size:14px;">👤<br/>我的</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>📄 页面路由地图</h3>
+  <div style="background:#fff; border:1px solid #e8e8e8; border-radius:12px; padding:24px; font-family:monospace; font-size:13px; line-height:2;">
+    <strong>Tab页（固定在底部）</strong><br/>
+    &nbsp;&nbsp;Tab1: pages/index/index &nbsp;&nbsp;&nbsp;&nbsp;— 首页（活动瀑布流）<br/>
+    &nbsp;&nbsp;Tab2: pages/category/category — 分类/筛选<br/>
+    &nbsp;&nbsp;Tab3: pages/messages/messages — 消息通知<br/>
+    &nbsp;&nbsp;Tab4: pages/profile/profile &nbsp;&nbsp;&nbsp;— 我的<br/>
+    <br/>
+    <strong>子页面（通过 navigateTo 跳转）</strong><br/>
+    &nbsp;&nbsp;pages/activity/detail &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;— 活动详情（含报名入口）<br/>
+    &nbsp;&nbsp;pages/activity/create &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;— 发布/编辑活动（组织用户）<br/>
+    &nbsp;&nbsp;pages/registration/list &nbsp;&nbsp;&nbsp;&nbsp;— 我的报名列表<br/>
+    &nbsp;&nbsp;pages/registration/manage &nbsp;&nbsp;&nbsp;— 报名审核（发布者视角）<br/>
+    &nbsp;&nbsp;pages/org/apply &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;— 组织认证申请<br/>
+    &nbsp;&nbsp;pages/org/manage &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;— 组织管理（我发布的活动）<br/>
+    &nbsp;&nbsp;pages/admin/dashboard &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;— 管理后台（管理员）<br/>
+    &nbsp;&nbsp;pages/admin/org-review &nbsp;&nbsp;&nbsp;&nbsp;— 组织认证审核<br/>
+  </div>
+</div>
+
+<div class="section">
+  <h3>🔄 核心交互流程</h3>
+  <div class="split">
+    <div class="mockup">
+      <div class="mockup-header">学生浏览 → 报名流程</div>
+      <div class="mockup-body" style="font-size:13px; line-height:2; padding:16px;">
+        首页活动流<br/>
+        &nbsp;&nbsp;↓ 点击卡片<br/>
+        活动详情页<br/>
+        &nbsp;&nbsp;↓ 点"立即报名"<br/>
+        填写报名表单<br/>
+        （姓名/学号/学院/电话）<br/>
+        &nbsp;&nbsp;↓ 提交<br/>
+        等待审核<br/>
+        &nbsp;&nbsp;↓ 审核通过<br/>
+        收到通知 → 报名成功 ✅
+      </div>
+    </div>
+    <div class="mockup">
+      <div class="mockup-header">组织发布 → 管理流程</div>
+      <div class="mockup-body" style="font-size:13px; line-height:2; padding:16px;">
+        我的 → 组织管理<br/>
+        &nbsp;&nbsp;↓ 点击"发布活动"<br/>
+        填写活动表单<br/>
+        &nbsp;&nbsp;↓ 发布<br/>
+        活动上线，学生可浏览<br/>
+        &nbsp;&nbsp;↓ 查看报名列表<br/>
+        审核报名申请<br/>
+        （通过/拒绝）<br/>
+        &nbsp;&nbsp;↓<br/>
+        管理活动状态 ✅
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>📐 四个主页面布局示意</h3>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-image">
+        <div style="background:#f0f5ff; border-radius:8px; padding:16px; min-height:180px;">
+          <div style="background:#fff; border-radius:6px; padding:12px; margin-bottom:8px; box-shadow:0 1px 3px rgba(0,0,0,0.1); font-size:12px;">
+            <div class="placeholder" style="height:60px; margin-bottom:6px;"></div>
+            <strong style="font-size:12px;">活动标题</strong><br/>
+            <span style="color:#999; font-size:10px;">🏢 主办方 · 📅 5月28日 · 📍 地点</span><br/>
+            <span style="background:#1677ff10; color:#1677ff; padding:0 4px; border-radius:2px; font-size:9px;">讲座</span>
+            <span style="background:#52c41a10; color:#52c41a; padding:0 4px; border-radius:2px; font-size:9px; margin-left:4px;">创新学分</span>
+          </div>
+          <div style="background:#fff; border-radius:6px; padding:12px; box-shadow:0 1px 3px rgba(0,0,0,0.1); font-size:12px;">
+            <div class="placeholder" style="height:80px; margin-bottom:6px;"></div>
+            <strong style="font-size:12px;">活动标题</strong><br/>
+            <span style="color:#999; font-size:10px;">🏢 主办方 · 📅 5月29日 · 📍 地点</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <h3>首页（活动瀑布流）</h3>
+        <p>按发布时间倒序，卡片式布局展示封面图、标题、标签、主办方、时间地点。支持下拉刷新和上拉加载更多。</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-image">
+        <div style="background:#f6ffed; border-radius:8px; padding:16px; min-height:180px;">
+          <div style="background:#fff; border-radius:6px; padding:8px; margin-bottom:8px; font-size:11px;">
+            <strong>🏷️ 活动标签</strong><br/>
+            <span style="background:#1677ff15; padding:2px 6px; border-radius:3px; margin:2px;">讲座</span>
+            <span style="background:#1677ff15; padding:2px 6px; border-radius:3px; margin:2px;">演出</span>
+            <span style="background:#1677ff15; padding:2px 6px; border-radius:3px; margin:2px;">赛事</span>
+            <span style="background:#1677ff15; padding:2px 6px; border-radius:3px; margin:2px;">志愿</span>
+            <span style="background:#1677ff15; padding:2px 6px; border-radius:3px; margin:2px;">招新</span>
+            <span style="background:#1677ff15; padding:2px 6px; border-radius:3px; margin:2px;">班级</span>
+          </div>
+          <div style="background:#fff; border-radius:6px; padding:8px; margin-bottom:8px; font-size:11px;">
+            <strong>🏫 按学院</strong><br/>
+            <span style="background:#52c41a15; padding:2px 6px; border-radius:3px; margin:2px;">法学院</span>
+            <span style="background:#52c41a15; padding:2px 6px; border-radius:3px; margin:2px;">计科院</span>
+            <span style="background:#52c41a15; padding:2px 6px; border-radius:3px; margin:2px;">经院</span>
+            <span style="background:#52c41a15; padding:2px 6px; border-radius:3px; margin:2px;">全校</span>
+          </div>
+          <div style="background:#fff; border-radius:6px; padding:8px; font-size:11px;">
+            <strong>📋 筛选结果</strong><br/>
+            <div class="placeholder" style="height:50px;">活动列表...</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <h3>分类 Tab</h3>
+        <p>上方标签选择器 + 学院下拉，支持交叉筛选。下方为筛选后的活动列表。</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-image">
+        <div style="background:#fff7e6; border-radius:8px; padding:16px; min-height:180px;">
+          <div style="background:#fff; border-radius:6px; padding:10px; margin-bottom:6px; font-size:11px; border-left:3px solid #1677ff;">
+            <strong>🔔 报名审核通过</strong><br/>
+            <span style="color:#999;">"校园十大歌手大赛" 您的报名已被审核通过</span><br/>
+            <span style="color:#bbb; font-size:9px;">5月25日 14:30</span>
+          </div>
+          <div style="background:#fff; border-radius:6px; padding:10px; margin-bottom:6px; font-size:11px; border-left:3px solid #52c41a;">
+            <strong>🔔 组织认证审核通过</strong><br/>
+            <span style="color:#999;">您的"计算机协会"组织认证已通过</span><br/>
+            <span style="color:#bbb; font-size:9px;">5月24日 10:15</span>
+          </div>
+          <div style="background:#fff; border-radius:6px; padding:10px; margin-bottom:6px; font-size:11px; border-left:3px solid #ff4d4f;">
+            <strong>🔔 活动已取消</strong><br/>
+            <span style="color:#999;">"春季运动会" 因天气原因已取消</span><br/>
+            <span style="color:#bbb; font-size:9px;">5月23日 16:00</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <h3>消息 Tab</h3>
+        <p>通知列表：审核结果、活动变更、系统通知。支持已读/未读标记，点击跳转对应活动详情。</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-image">
+        <div style="background:#f5f5f5; border-radius:8px; padding:16px; min-height:180px;">
+          <div style="text-align:center; padding:12px;">
+            <div style="width:48px; height:48px; background:#ddd; border-radius:50%; margin:0 auto 8px;"></div>
+            <strong style="font-size:13px;">张三</strong><br/>
+            <span style="color:#999; font-size:10px;">计科院 · 软件工程</span>
+          </div>
+          <div style="display:flex; gap:8px; margin-bottom:8px;">
+            <div style="flex:1; background:#fff; border-radius:6px; padding:10px; text-align:center; font-size:10px;">
+              <strong>3</strong><br/>我的报名
+            </div>
+            <div style="flex:1; background:#fff; border-radius:6px; padding:10px; text-align:center; font-size:10px;">
+              <strong>2</strong><br/>已通过
+            </div>
+            <div style="flex:1; background:#fff; border-radius:6px; padding:10px; text-align:center; font-size:10px;">
+              <strong>5</strong><br/>收藏
+            </div>
+          </div>
+          <div style="background:#fff; border-radius:6px; padding:8px; font-size:11px; line-height:2;">
+            📋 我的报名<br/>
+            🔖 我的收藏<br/>
+            🏢 组织管理<br/>
+            ⚙️ 设置
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <h3>我的 Tab</h3>
+        <p>个人中心：头像/信息、报名统计、我的报名列表、收藏、组织管理入口（已认证用户）、组织认证申请（未认证用户）、管理员入口（管理员）。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p class="subtitle" style="margin-top: 24px;">👆 请在浏览器中查看四个主Tab的布局设计，确认页面结构和导航逻辑是否符合预期？</p>

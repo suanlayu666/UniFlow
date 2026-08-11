@@ -1,0 +1,267 @@
+/* pages/index/index.wxss */
+
+/* 绿色头部 */
+.green-header {
+  background: #008252;
+  padding: 20rpx 32rpx 40rpx;
+}
+
+.header-title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.header-sub {
+  display: block;
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 8rpx;
+}
+
+/* 搜索栏 */
+.search-bar {
+  padding: 16rpx 32rpx;
+  background: #008252;
+}
+
+.search-input-wrap {
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  border-radius: 40rpx;
+  padding: 16rpx 24rpx;
+}
+
+.search-icon {
+  font-size: 28rpx;
+  margin-right: 12rpx;
+}
+
+.search-input {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.search-clear {
+  font-size: 28rpx;
+  color: #999;
+  padding: 0 8rpx;
+}
+
+/* 瀑布流容器 */
+.waterfall {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  padding: 20rpx 16rpx;
+  box-sizing: border-box;
+  background: #F7F8FA;
+}
+
+/* 单列 */
+.column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0 8rpx;
+  box-sizing: border-box;
+}
+
+/* 卡片 */
+.activity-card {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  overflow: hidden;
+  margin-bottom: 16rpx;
+}
+
+/* 封面图 */
+.card-cover {
+  width: 100%;
+  overflow: hidden;
+}
+
+.cover-img {
+  width: 100%;
+  display: block;
+}
+
+.cover-placeholder-box {
+  height: 200rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+}
+
+.cover-placeholder {
+  font-size: 24rpx;
+  color: rgba(0, 0, 0, 0.2);
+}
+
+/* 信息区 */
+.card-info {
+  padding: 16rpx 20rpx 20rpx;
+}
+
+.card-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333333;
+  line-height: 1.4;
+  margin-bottom: 12rpx;
+}
+
+/* 元信息 */
+.card-meta {
+  display: flex;
+  align-items: center;
+  margin-bottom: 6rpx;
+}
+
+.meta-icon {
+  font-size: 22rpx;
+  margin-right: 6rpx;
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  margin-bottom: 6rpx;
+  gap: 6rpx;
+}
+
+.meta-text {
+  font-size: 22rpx;
+  color: #999999;
+}
+
+/* 标签 */
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+  margin-top: 12rpx;
+  margin-bottom: 12rpx;
+}
+
+/* 底部 */
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12rpx;
+  border-top: 1rpx solid #F5F5F5;
+}
+
+.footer-org {
+  font-size: 20rpx;
+  color: #999999;
+}
+
+.footer-stats {
+  display: flex;
+  align-items: center;
+  font-size: 18rpx;
+  color: #CCCCCC;
+  gap: 4rpx;
+}
+
+/* 加载和空状态 */
+.loading-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 200rpx 0;
+}
+.loading-text {
+  font-size: 28rpx;
+  color: #999;
+}
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 200rpx 0;
+}
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+.empty-text {
+  font-size: 32rpx;
+  color: #333;
+  font-weight: 600;
+}
+.empty-hint {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 8rpx;
+}
+
+.loading-more {
+  text-align: center;
+  padding: 32rpx 0;
+  background: #F7F8FA;
+}
+.loading-more-text {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 骨架屏 */
+.skeleton-card {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  overflow: hidden;
+  margin-bottom: 16rpx;
+}
+.skeleton-cover {
+  background: #EEEEEE;
+  animation: shimmer 1.5s infinite;
+}
+.skeleton-info {
+  padding: 16rpx 20rpx 20rpx;
+}
+.skeleton-line {
+  background: #EEEEEE;
+  border-radius: 8rpx;
+  margin-bottom: 12rpx;
+  animation: shimmer 1.5s infinite;
+}
+.skeleton-title {
+  height: 32rpx;
+  width: 80%;
+}
+.skeleton-meta {
+  height: 24rpx;
+  width: 60%;
+}
+.skeleton-meta.short {
+  width: 40%;
+}
+.skeleton-tags {
+  display: flex;
+  gap: 8rpx;
+  margin-top: 12rpx;
+}
+.skeleton-tag {
+  width: 80rpx;
+  height: 36rpx;
+  background: #EEEEEE;
+  border-radius: 8rpx;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% { opacity: 1; }
+  50% { opacity: 0.4; }
+  100% { opacity: 1; }
+}

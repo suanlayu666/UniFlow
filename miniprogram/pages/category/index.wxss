@@ -1,0 +1,229 @@
+/* pages/category/index.wxss */
+
+/* 绿色头部 */
+.green-header {
+  background: #008252;
+  padding: 20rpx 32rpx 40rpx;
+}
+
+.header-title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.header-sub {
+  display: block;
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 8rpx;
+}
+
+/* 筛选区域 */
+.filter-section {
+  background: #FFFFFF;
+  padding: 24rpx 32rpx;
+  margin-bottom: 16rpx;
+}
+
+.filter-group {
+  margin-bottom: 20rpx;
+}
+
+.filter-group:last-child {
+  margin-bottom: 0;
+}
+
+.filter-label {
+  display: block;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 16rpx;
+}
+
+/* 标签横向滚动 */
+.tag-scroll {
+  white-space: nowrap;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.filter-tag {
+  display: inline-block;
+  padding: 12rpx 28rpx;
+  margin-right: 16rpx;
+  border-radius: 32rpx;
+  font-size: 26rpx;
+  background: #F5F5F5;
+  color: #666666;
+  transition: all 0.2s;
+}
+
+.filter-tag.active {
+  background: #008252;
+  color: #FFFFFF;
+}
+
+/* 学院选择器 */
+.college-picker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 24rpx;
+  background: #F5F5F5;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.picker-arrow {
+  font-size: 20rpx;
+  color: #999999;
+}
+
+/* 活动列表 */
+.activity-list {
+  padding: 0 16rpx 32rpx;
+}
+
+/* 横向卡片布局 */
+.activity-card {
+  display: flex;
+  flex-direction: row;
+  margin-bottom: 16rpx;
+  padding: 20rpx;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  overflow: hidden;
+}
+
+.card-left {
+  margin-right: 20rpx;
+}
+
+.card-cover-small {
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 16rpx;
+  background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-cover-small-img {
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 16rpx;
+}
+
+.cover-placeholder-small {
+  font-size: 22rpx;
+  color: rgba(0, 0, 0, 0.15);
+}
+
+.card-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.card-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333333;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  line-height: 1.4;
+  margin-bottom: 8rpx;
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  margin-bottom: 4rpx;
+}
+
+.meta-icon {
+  font-size: 22rpx;
+  margin-right: 6rpx;
+}
+
+.meta-text {
+  font-size: 22rpx;
+  color: #999999;
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6rpx;
+  margin: 8rpx 0;
+}
+
+.tag-sm {
+  font-size: 20rpx;
+  padding: 2rpx 10rpx;
+}
+
+.card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-org {
+  font-size: 20rpx;
+  color: #999999;
+}
+
+.card-stats {
+  display: flex;
+  align-items: center;
+  font-size: 18rpx;
+  color: #CCCCCC;
+  gap: 4rpx;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 0;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999999;
+}
+.empty-hint {
+  font-size: 24rpx;
+  color: #CCCCCC;
+  margin-top: 8rpx;
+}
+
+/* 加载状态 */
+.loading-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 0;
+}
+.loading-text {
+  font-size: 28rpx;
+  color: #999;
+}

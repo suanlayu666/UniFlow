@@ -1,0 +1,114 @@
+<!--pages/activity/apply/index.wxml-->
+<view class="container">
+  <view class="green-header">
+    <text class="header-title">活动报名</text>
+    <text class="header-sub">{{activityTitle}}</text>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-state">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <block wx:if="{{!loading}}">
+    <!-- 无自定义字段提示 -->
+    <view wx:if="{{customFields.length === 0}}" class="empty-fields-tip">
+      <view class="icon icon-xl"><image src="/images/svg/clipboard.svg" mode="aspectFit"/></view>
+      <text class="empty-fields-text">该活动暂未设置报名信息</text>
+      <text class="empty-fields-hint">请联系活动发布者</text>
+    </view>
+
+    <!-- 单人报名模式 -->
+    <block wx:if="{{registrationType === 'single' && customFields.length > 0}}">
+      <view class="form-section">
+        <view class="section-title">报名信息</view>
+        <view wx:for="{{customFields}}" wx:key="key" class="form-item">
+          <text class="form-label">{{item.label}} {{item.required ? '*' : ''}}</text>
+          <!-- 文本类型 -->
+          <input wx:if="{{item.type === 'text'}}" class="form-input" placeholder="请输入{{item.label}}" value="{{item.value}}" data-key="{{item.key}}" bindinput="onCustomInput"/>
+          <!-- 数字类型 -->
+          <input wx:elif="{{item.type === 'number'}}" class="form-input" type="number" placeholder="请输入{{item.label}}" value="{{item.value}}" data-key="{{item.key}}" bindinput="onCustomInput"/>
+          <!-- 多行文本类型 -->
+          <textarea wx:elif="{{item.type === 'textarea'}}" class="form-textarea" placeholder="请输入{{item.label}}" value="{{item.value}}" data-key="{{item.key}}" bindinput="onCustomInput"/>
+          <!-- 单选类型 -->
+          <picker wx:elif="{{item.type === 'radio'}}" range="{{item.options}}" value="{{item.optionIndex}}" data-key="{{item.key}}" bindchange="onCustomRadioChange">
+            <view class="form-picker">
+              <text wx:if="{{item.value}}">{{item.value}}</text>
+              <text wx:else class="picker-placeholder">请选择{{item.label}}</text>
+              <text class="picker-arrow">▾</text>
+            </view>
+          </picker>
+          <!-- 多选类型 -->
+          <view wx:elif="{{item.type === 'checkbox'}}" class="checkbox-group">
+            <view wx:for="{{item.options}}" wx:for-item="option" wx:key="*this" class="checkbox-item" data-key="{{item.key}}" data-option="{{option}}" bindtap="onCustomCheckboxTap">
+              <view class="checkbox {{item.value.indexOf(option) > -1 ? 'checked' : ''}}">
+                <text wx:if="{{item.value.indexOf(option) > -1}}">✓</text>
+              </view>
+              <text>{{option}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 多人组队报名模式 -->
+    <block wx:if="{{registrationType === 'team' && customFields.length > 0}}">
+      <!-- 队伍信息 -->
+      <view class="form-section">
+        <view class="section-title">队伍信息</view>
+        <view wx:if="{{teamConfig.allowTeamName}}" class="form-item">
+          <text class="form-label">队伍名称</text>
+          <input class="form-input" placeholder="请输入队伍名称（选填）" value="{{teamName}}" bindinput="onTeamNameInput"/>
+        </view>
+        <view class="form-item">
+          <text class="form-label">队伍人数 *</text>
+          <view class="team-size-row">
+            <view class="btn-size" bindtap="onDecreaseMembers">-</view>
+            <text class="size-num">{{members.length}}</text>
+            <view class="btn-size" bindtap="onIncreaseMembers">+</view>
+            <text class="size-hint">（{{teamConfig.minMembers}}-{{teamConfig.maxMembers}}人）</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 队员信息 -->
+      <view wx:for="{{members}}" wx:for-item="member" wx:for-index="memberIdx" wx:key="index" class="form-section member-section">
+        <view class="section-title">
+          <text>队员{{memberIdx + 1}} {{memberIdx === 0 ? '（队长）' : ''}}</text>
+          <text wx:if="{{memberIdx > 0}}" class="btn-remove-member" data-index="{{memberIdx}}" bindtap="onRemoveMember">移除</text>
+        </view>
+
+        <!-- 队员自定义字段 -->
+        <view wx:for="{{customFields}}" wx:for-item="field" wx:key="key" class="form-item">
+          <text class="form-label">{{field.label}} {{field.required ? '*' : ''}}</text>
+          <input wx:if="{{field.type === 'text'}}" class="form-input" placeholder="请输入{{field.label}}" value="{{member.customData[field.key]}}" data-member-index="{{memberIdx}}" data-key="{{field.key}}" bindinput="onMemberCustomInput"/>
+          <input wx:elif="{{field.type === 'number'}}" class="form-input" type="number" placeholder="请输入{{field.label}}" value="{{member.customData[field.key]}}" data-member-index="{{memberIdx}}" data-key="{{field.key}}" bindinput="onMemberCustomInput"/>
+          <textarea wx:elif="{{field.type === 'textarea'}}" class="form-textarea" placeholder="请输入{{field.label}}" value="{{member.customData[field.key]}}" data-member-index="{{memberIdx}}" data-key="{{field.key}}" bindinput="onMemberCustomInput"/>
+          <picker wx:elif="{{field.type === 'radio'}}" range="{{field.options}}" data-member-index="{{memberIdx}}" data-key="{{field.key}}" bindchange="onMemberCustomRadioChange">
+            <view class="form-picker">
+              <text wx:if="{{member.customData[field.key]}}">{{member.customData[field.key]}}</text>
+              <text wx:else class="picker-placeholder">请选择{{field.label}}</text>
+              <text class="picker-arrow">▾</text>
+            </view>
+          </picker>
+          <view wx:elif="{{field.type === 'checkbox'}}" class="checkbox-group">
+            <view wx:for="{{field.options}}" wx:for-item="option" wx:key="*this" class="checkbox-item" data-member-index="{{memberIdx}}" data-key="{{field.key}}" data-option="{{option}}" bindtap="onMemberCustomCheckboxTap">
+              <view class="checkbox {{member.customData[field.key] && member.customData[field.key].indexOf(option) > -1 ? 'checked' : ''}}">
+                <text wx:if="{{member.customData[field.key] && member.customData[field.key].indexOf(option) > -1}}">✓</text>
+              </view>
+              <text>{{option}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <view wx:if="{{customFields.length > 0}}" class="tip-card">
+      <view class="icon"><image src="/images/svg/lightbulb.svg" mode="aspectFit"/></view>
+      <text class="tip-text">提交后需等待活动负责人审核，审核结果将通过微信通知。</text>
+    </view>
+
+    <button wx:if="{{customFields.length > 0}}" class="btn-submit" bindtap="onSubmit" disabled="{{submitting}}">
+      {{submitting ? '提交中...' : '提交报名'}}
+    </button>
+  </block>
+</view>

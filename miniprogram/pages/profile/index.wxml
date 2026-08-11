@@ -1,0 +1,93 @@
+<!--pages/profile/index.wxml-->
+<view class="container">
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading-state">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <block wx:if="{{userInfo && !loading}}">
+    <!-- 用户信息头部 -->
+    <view class="profile-header">
+      <view class="user-info">
+        <view class="avatar">
+          <text class="avatar-text">{{userInfo.studentName[0] || '?'}}</text>
+        </view>
+        <view class="user-detail">
+          <text class="user-name">{{userInfo.nickName || userInfo.studentName || '未设置昵称'}}</text>
+          <text class="user-school">{{userInfo.college || '未填写学院'}}</text>
+          <text class="user-id" wx:if="{{userInfo.studentId}}">{{userInfo.identity === 'teacher' ? '工号' : '学号'}}：{{userInfo.studentId}}</text>
+        </view>
+        <view class="edit-btn" bindtap="onEditTap">
+          <text class="edit-text">编辑</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 统计数据 -->
+    <view class="stats-bar">
+      <view class="stat-item">
+        <text class="stat-num">{{stats.registered}}</text>
+        <text class="stat-label">我的报名</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-num">{{stats.approved}}</text>
+        <text class="stat-label">已通过</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-num">{{stats.favorited}}</text>
+        <text class="stat-label">收藏</text>
+      </view>
+    </view>
+
+    <!-- 功能菜单 -->
+    <view class="menu-section">
+      <view class="menu-item" data-url="/pages/my-events/index" bindtap="onMenuTap">
+        <view class="menu-icon-wrap"><view class="icon"><image src="/images/svg/clipboard.svg" mode="aspectFit"/></view></view>
+        <text class="menu-text">我的报名</text>
+        <view class="icon icon-sm"><image src="/images/svg/arrow-right.svg" mode="aspectFit"/></view>
+      </view>
+      <view class="menu-item" data-url="/pages/my-events/index" bindtap="onMenuTap">
+        <view class="menu-icon-wrap"><view class="icon"><image src="/images/svg/heart.svg" mode="aspectFit"/></view></view>
+        <text class="menu-text">我的收藏</text>
+        <view class="icon icon-sm"><image src="/images/svg/arrow-right.svg" mode="aspectFit"/></view>
+      </view>
+    </view>
+
+    <!-- 组织用户 + 管理员可见 -->
+    <view wx:if="{{userInfo.role === 'org' || userInfo.role === 'admin'}}" class="menu-section">
+      <view class="menu-item" data-url="/pages/org/manage/index" bindtap="onMenuTap">
+        <view class="menu-icon-wrap"><view class="icon"><image src="/images/svg/org.svg" mode="aspectFit"/></view></view>
+        <text class="menu-text">组织管理</text>
+        <text class="menu-desc">管理我发布的活动</text>
+        <view class="icon icon-sm"><image src="/images/svg/arrow-right.svg" mode="aspectFit"/></view>
+      </view>
+      <view class="menu-item" data-url="/pages/activity/create/index" bindtap="onMenuTap">
+        <view class="menu-icon-wrap"><view class="icon"><image src="/images/svg/edit.svg" mode="aspectFit"/></view></view>
+        <text class="menu-text">发布活动</text>
+        <text class="menu-desc">创建新的校园活动</text>
+        <view class="icon icon-sm"><image src="/images/svg/arrow-right.svg" mode="aspectFit"/></view>
+      </view>
+    </view>
+
+    <!-- 普通学生可见：申请组织认证 -->
+    <view wx:if="{{userInfo.role === 'student'}}" class="menu-section">
+      <view class="menu-item" data-url="/pages/org/apply/index" bindtap="onMenuTap">
+        <view class="menu-icon-wrap"><view class="icon"><image src="/images/svg/check.svg" mode="aspectFit"/></view></view>
+        <text class="menu-text">申请组织认证</text>
+        <text class="menu-desc">成为组织用户，发布活动</text>
+        <view class="icon icon-sm"><image src="/images/svg/arrow-right.svg" mode="aspectFit"/></view>
+      </view>
+    </view>
+
+    <!-- 管理员可见 -->
+    <view wx:if="{{userInfo.role === 'admin'}}" class="menu-section">
+      <view class="menu-item" data-url="/pages/admin/dashboard/index" bindtap="onMenuTap">
+        <view class="menu-icon-wrap"><view class="icon"><image src="/images/svg/settings.svg" mode="aspectFit"/></view></view>
+        <text class="menu-text">管理员后台</text>
+        <view class="icon icon-sm"><image src="/images/svg/arrow-right.svg" mode="aspectFit"/></view>
+      </view>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,161 @@
+/* pages/admin/users/index.wxss */
+
+.container {
+  background: #F7F8FA;
+  min-height: 100vh;
+}
+
+.green-header {
+  background: #008252;
+  padding: 20rpx 32rpx 40rpx;
+}
+
+.header-title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.header-sub {
+  display: block;
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 8rpx;
+}
+
+/* 搜索栏 */
+.search-bar {
+  padding: 20rpx 32rpx;
+  background: #FFFFFF;
+}
+
+.search-input {
+  background: #F5F5F5;
+  padding: 16rpx 24rpx;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+}
+
+/* 列表 */
+.list {
+  padding: 16rpx;
+}
+
+.user-card {
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+}
+
+.user-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: #008252;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+  font-size: 32rpx;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.user-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.user-name {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 4rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-meta {
+  display: block;
+  font-size: 22rpx;
+  color: #999999;
+  margin-bottom: 2rpx;
+}
+
+.role-tag {
+  font-size: 22rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 8rpx;
+  margin-left: 16rpx;
+}
+
+.role-student {
+  background: #F5F5F5;
+  color: #999999;
+}
+
+.role-org {
+  background: #E3F2FD;
+  color: #1976D2;
+}
+
+.role-admin {
+  background: #FFF3E0;
+  color: #FF9800;
+}
+
+/* 加载状态 */
+.loading-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 200rpx 0;
+}
+
+.loading-text {
+  font-size: 28rpx;
+  color: #999;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 200rpx 0;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-text {
+  font-size: 32rpx;
+  color: #333;
+}
+
+.loading-more {
+  text-align: center;
+  padding: 32rpx 0;
+}
+
+.loading-more-text {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.no-more {
+  text-align: center;
+  padding: 32rpx 0;
+}
+
+.no-more-text {
+  font-size: 24rpx;
+  color: #CCCCCC;
+}

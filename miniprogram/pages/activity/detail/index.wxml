@@ -1,0 +1,212 @@
+<!--pages/activity/detail/index.wxml-->
+<view class="detail-page">
+  <!-- 骨架屏 -->
+  <view wx:if="{{loading}}" class="skeleton-detail">
+    <view class="skeleton-cover-detail"></view>
+    <view class="skeleton-content">
+      <view class="skeleton-line-detail skeleton-title-detail"></view>
+      <view class="skeleton-line-detail skeleton-title-detail short"></view>
+      <view class="skeleton-tags-detail">
+        <view class="skeleton-tag-detail"></view>
+        <view class="skeleton-tag-detail"></view>
+      </view>
+      <view class="skeleton-card-detail">
+        <view class="skeleton-row-detail">
+          <view class="skeleton-icon-detail"></view>
+          <view class="skeleton-line-detail skeleton-label-detail"></view>
+        </view>
+        <view class="skeleton-row-detail">
+          <view class="skeleton-icon-detail"></view>
+          <view class="skeleton-line-detail skeleton-label-detail"></view>
+        </view>
+        <view class="skeleton-row-detail">
+          <view class="skeleton-icon-detail"></view>
+          <view class="skeleton-line-detail skeleton-label-detail"></view>
+        </view>
+      </view>
+      <view class="skeleton-card-detail">
+        <view class="skeleton-line-detail skeleton-desc-detail"></view>
+        <view class="skeleton-line-detail skeleton-desc-detail"></view>
+        <view class="skeleton-line-detail skeleton-desc-detail short"></view>
+      </view>
+    </view>
+  </view>
+
+  <block wx:if="{{activity && !loading}}">
+    <!-- 封面图 -->
+    <view class="cover">
+      <image wx:if="{{activity.coverImage}}" src="{{activity.coverImage}}" mode="aspectFill" class="cover-img"/>
+      <text wx:else class="cover-placeholder">活动海报</text>
+    </view>
+
+    <!-- 主体内容 -->
+    <view class="content">
+      <!-- 标题 -->
+      <text class="title">{{activity.title}}</text>
+
+      <!-- 标签 -->
+      <view class="tags">
+        <text wx:for="{{activity.tags}}" wx:key="*this" class="tag">{{item}}</text>
+      </view>
+
+      <!-- 信息卡片 -->
+      <view class="info-card">
+        <view class="info-row">
+          <view class="icon"><image src="/images/svg/calendar.svg" mode="aspectFit"/></view>
+          <view class="info-content">
+            <text class="info-label">活动时间</text>
+            <text class="info-value">{{activity.startTime}} ~ {{activity.endTime}}</text>
+          </view>
+        </view>
+        <view class="info-row">
+          <view class="icon"><image src="/images/svg/location.svg" mode="aspectFit"/></view>
+          <view class="info-content">
+            <text class="info-label">活动地点</text>
+            <text class="info-value">{{activity.location}}</text>
+          </view>
+        </view>
+        <view class="info-row">
+          <view class="icon"><image src="/images/svg/clock.svg" mode="aspectFit"/></view>
+          <view class="info-content">
+            <text class="info-label">报名截止</text>
+            <text class="info-value">{{activity.deadline}}</text>
+          </view>
+        </view>
+        <view class="info-row">
+          <view class="icon"><image src="/images/svg/user.svg" mode="aspectFit"/></view>
+          <view class="info-content">
+            <text class="info-label">参与人数</text>
+            <text class="info-value">
+              <text class="info-highlight">{{activity.currentCount}}</text>
+              <text wx:if="{{activity.maxParticipants > 0}}"> / {{activity.maxParticipants}}</text>
+              <text wx:else> 不限</text>
+            </text>
+          </view>
+        </view>
+        <view class="info-row">
+          <view class="icon"><image src="/images/svg/fire.svg" mode="aspectFit"/></view>
+          <view class="info-content">
+            <text class="info-label">热度</text>
+            <view class="info-value-row">
+              <view class="icon icon-sm"><image src="/images/svg/user.svg" mode="aspectFit"/></view>
+              <text>{{activity.viewCount}}</text>
+              <view class="icon icon-sm" style="margin-left: 16rpx;"><image src="/images/svg/heart.svg" mode="aspectFit"/></view>
+              <text>{{activity.likeCount}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 报名方式说明 -->
+      <view class="info-card">
+        <view class="info-row">
+          <view class="icon"><image src="/images/svg/clipboard.svg" mode="aspectFit"/></view>
+          <view class="info-content">
+            <text class="info-label">报名方式</text>
+            <text class="info-value">{{activity.registrationType === 'team' ? '多人组队' : '单人报名'}}</text>
+          </view>
+        </view>
+        <view wx:if="{{activity.registrationType === 'team' && activity.teamConfig}}" class="info-row">
+          <view class="icon"><image src="/images/svg/user.svg" mode="aspectFit"/></view>
+          <view class="info-content">
+            <text class="info-label">队伍人数</text>
+            <text class="info-value">{{activity.teamConfig.minMembers}} - {{activity.teamConfig.maxMembers}} 人</text>
+          </view>
+        </view>
+        <view wx:if="{{activity.customFields && activity.customFields.length > 0}}" class="info-row">
+          <view class="icon"><image src="/images/svg/edit.svg" mode="aspectFit"/></view>
+          <view class="info-content">
+            <text class="info-label">需要填写</text>
+            <text class="info-value">{{customFieldsText}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 活动描述 -->
+      <view class="desc-card">
+        <text class="desc-title">活动详情</text>
+        <text class="desc-text">{{activity.description}}</text>
+      </view>
+
+      <!-- 主办方 -->
+      <view class="org-card">
+        <view class="org-avatar">
+          <view class="icon icon-lg"><image src="/images/svg/org.svg" mode="aspectFit"/></view>
+        </view>
+        <view class="org-info">
+          <text class="org-name">{{activity.orgName}}</text>
+          <text class="org-college" wx:if="{{activity.college && activity.college !== '全校'}}">{{activity.college}}</text>
+        </view>
+      </view>
+
+      <!-- 签到管理（组织者可见） -->
+      <view wx:if="{{isPublisher && activity.checkInEnabled}}" class="checkin-card">
+        <view class="checkin-header">
+          <text class="checkin-title">签到管理</text>
+          <view class="checkin-stats" wx:if="{{checkInCode || checkInEnded}}">
+            <text class="checkin-stats-text">已签到：{{checkedInCount}} / {{totalApproved}}</text>
+          </view>
+        </view>
+
+        <!-- 未开始签到 -->
+        <view wx:if="{{!checkInCode && !checkInEnded}}" class="checkin-body">
+          <text class="checkin-hint">点击下方按钮开始签到，生成签到口令</text>
+          <button class="btn-checkin-start" bindtap="onStartCheckIn">开始签到</button>
+        </view>
+
+        <!-- 签到中 -->
+        <view wx:elif="{{checkInCode}}" class="checkin-body">
+          <view class="code-display">
+            <text class="code-label">签到口令</text>
+            <text class="code-value">{{checkInCode}}</text>
+          </view>
+          <view class="checkin-actions">
+            <button class="btn-checkin-end" bindtap="onEndCheckIn">结束签到</button>
+            <button class="btn-checkin-detail" bindtap="onViewCheckInDetail">查看明细</button>
+          </view>
+        </view>
+
+        <!-- 签到已结束 -->
+        <view wx:else class="checkin-body">
+          <text class="checkin-hint">签到已结束</text>
+          <view class="checkin-actions">
+            <button class="btn-checkin-start" bindtap="onStartCheckIn">重新签到</button>
+            <button class="btn-checkin-detail" bindtap="onViewCheckInDetail">查看明细</button>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部操作栏 -->
+    <view class="bottom-bar">
+      <view class="action-like" bindtap="onLikeTap">
+        <view class="icon"><image src="/images/svg/heart.svg" mode="aspectFit" class="{{isLiked ? 'liked' : ''}}"/></view>
+        <text class="like-text">{{activity.likeCount}}</text>
+      </view>
+      <button wx:if="{{regStatus === 'none'}}" class="btn-register" bindtap="onRegTap">立即报名</button>
+      <button wx:elif="{{regStatus === 'pending'}}" class="btn-register btn-waiting" disabled>等待审核</button>
+      <button wx:elif="{{regStatus === 'approved' && !isPublisher && activity.checkInEnabled && checkInCode && !hasCheckedIn}}" class="btn-register btn-checkin" bindtap="onCheckInTap">签到</button>
+      <button wx:elif="{{regStatus === 'approved' && hasCheckedIn}}" class="btn-register btn-checked" disabled>已签到</button>
+      <button wx:elif="{{regStatus === 'approved'}}" class="btn-register btn-approved" disabled>已通过</button>
+      <button wx:elif="{{regStatus === 'rejected'}}" class="btn-register btn-rejected" disabled>已拒绝</button>
+      <view class="action-share" bindtap="onShareTap">
+        <view class="icon"><image src="/images/svg/share.svg" mode="aspectFit"/></view>
+        <text class="share-text">分享</text>
+      </view>
+    </view>
+
+    <!-- 签到弹窗 -->
+    <view wx:if="{{showCheckInModal}}" class="modal-mask" bindtap="onCloseCheckInModal">
+      <view class="modal-content" catchtap="">
+        <view class="modal-header">
+          <text class="modal-title">请输入签到口令</text>
+          <view class="modal-close" bindtap="onCloseCheckInModal">✕</view>
+        </view>
+        <view class="modal-body">
+          <input class="code-input" type="number" maxlength="6" placeholder="请输入6位数字口令" value="{{inputCode}}" bindinput="onCodeInput" focus="{{showCheckInModal}}"/>
+          <button class="btn-confirm-checkin" bindtap="onConfirmCheckIn">确认签到</button>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>

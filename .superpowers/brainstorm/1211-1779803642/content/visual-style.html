@@ -1,0 +1,107 @@
+<h2>选择小程序视觉风格</h2>
+<p class="subtitle">不同风格会影响配色、卡片质感、字体排版和整体氛围。点击选择你喜欢的方向。</p>
+
+<div class="options" data-multiselect>
+  <div class="option" data-choice="fresh" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>清新校园风</h3>
+      <p><strong>关键词：</strong>白底、浅蓝/薄荷绿、大圆角、轻阴影、emoji友好</p>
+      <p>主色调 #1677FF（年轻蓝），辅色 #52C41A（生机绿），背景纯白 + 浅灰。卡片圆角 16rpx，大量留白，类似小红书/即刻。适合年轻活泼的校园氛围。</p>
+    </div>
+  </div>
+  <div class="option" data-choice="warm" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>温暖人文风</h3>
+      <p><strong>关键词：</strong>奶油色底、暖橙/珊瑚色、柔和阴影、手绘感</p>
+      <p>主色调 #FF6B35（活力橙），辅色 #FFD93D（阳光黄），背景为暖白 #FFFAF0。卡片圆角 20rpx，阴影柔和。温暖有亲和力，适合人文校园氛围。</p>
+    </div>
+  </div>
+  <div class="option" data-choice="minimal" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>极简黑白风</h3>
+      <p><strong>关键词：</strong>黑白灰、极简线条、信息密度高、高级感</p>
+      <p>主色调 #1A1A1A，强调色 #0052D9（深蓝点缀）。无彩色背景，卡片扁平，直角边框。类似 Apple/少数派风格，突出活动信息本身，适合学术氛围浓厚的场景。</p>
+    </div>
+  </div>
+  <div class="option" data-choice="gradient" onclick="toggleSelect(this)">
+    <div class="letter">D</div>
+    <div class="content">
+      <h3>渐变活力风</h3>
+      <p><strong>关键词：</strong>紫蓝渐变、毛玻璃、大卡片、动态感</p>
+      <p>主色调 #7C3AED → #3B82F6 渐变，毛玻璃效果（backdrop-filter），大封面图卡片，类似 Spotify/网易云音乐。视觉冲击力强，适合活动品类丰富的场景。</p>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="margin-top:32px;">
+  <h3>🎨 风格预览对比</h3>
+  <div class="split">
+    <div class="mockup">
+      <div class="mockup-header">A · 清新校园风</div>
+      <div class="mockup-body" style="background:#fff; padding:16px; font-size:12px;">
+        <div style="background:#1677ff; color:#fff; padding:10px 16px; border-radius:16px 16px 0 0; font-weight:bold;">SCMU 校园活动</div>
+        <div style="background:#fff; border:1px solid #e8e8e8; border-radius:0 0 16px 16px; padding:12px;">
+          <div style="width:100%; height:80px; background:#e6f7ff; border-radius:8px; margin-bottom:8px; display:flex; align-items:center; justify-content:center; color:#1677ff; font-size:11px;">活动封面图</div>
+          <strong>计科文化节·AI 体验日</strong>
+          <div style="color:#999; margin:4px 0;">📅 5月30日 14:00 · 📍 学术会堂</div>
+          <div>
+            <span style="background:#e6f7ff; color:#1677ff; padding:2px 6px; border-radius:4px; font-size:10px;">科技</span>
+            <span style="background:#f6ffed; color:#52c41a; padding:2px 6px; border-radius:4px; font-size:10px; margin-left:4px;">创新学分</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mockup">
+      <div class="mockup-header">B · 温暖人文风</div>
+      <div class="mockup-body" style="background:#FFFAF0; padding:16px; font-size:12px;">
+        <div style="background:#FF6B35; color:#fff; padding:10px 16px; border-radius:20px 20px 0 0; font-weight:bold;">SCMU 校园活动</div>
+        <div style="background:#fff; border-radius:0 0 20px 20px; padding:12px; box-shadow:0 2px 12px rgba(255,107,53,0.1);">
+          <div style="width:100%; height:80px; background:#fff3ed; border-radius:12px; margin-bottom:8px; display:flex; align-items:center; justify-content:center; color:#FF6B35; font-size:11px;">活动封面图</div>
+          <strong>计科文化节·AI 体验日</strong>
+          <div style="color:#999; margin:4px 0;">📅 5月30日 14:00 · 📍 学术会堂</div>
+          <div>
+            <span style="background:#fff3ed; color:#FF6B35; padding:2px 6px; border-radius:8px; font-size:10px;">科技</span>
+            <span style="background:#fffbe6; color:#d48806; padding:2px 6px; border-radius:8px; font-size:10px; margin-left:4px;">创新学分</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="split" style="margin-top:16px;">
+    <div class="mockup">
+      <div class="mockup-header">C · 极简黑白风</div>
+      <div class="mockup-body" style="background:#fafafa; padding:16px; font-size:12px;">
+        <div style="background:#1A1A1A; color:#fff; padding:10px 16px; font-weight:bold; letter-spacing:1px;">SCMU · 活动</div>
+        <div style="background:#fff; border:1px solid #e8e8e8; padding:12px;">
+          <div style="width:100%; height:80px; background:#f5f5f5; margin-bottom:8px; display:flex; align-items:center; justify-content:center; color:#999; font-size:11px; border-radius:2px;">活动封面图</div>
+          <strong style="font-weight:600;">计科文化节·AI 体验日</strong>
+          <div style="color:#666; margin:4px 0;">📅 5月30日 14:00 · 📍 学术会堂</div>
+          <div>
+            <span style="border:1px solid #1A1A1A; padding:2px 6px; font-size:10px; border-radius:2px;">科技</span>
+            <span style="border:1px solid #ddd; padding:2px 6px; font-size:10px; border-radius:2px; margin-left:4px;">创新学分</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mockup">
+      <div class="mockup-header">D · 渐变活力风</div>
+      <div class="mockup-body" style="background:#0f0f23; padding:16px; font-size:12px;">
+        <div style="background:linear-gradient(135deg, #7C3AED, #3B82F6); color:#fff; padding:10px 16px; border-radius:12px 12px 0 0; font-weight:bold;">SCMU 校园活动</div>
+        <div style="background:rgba(255,255,255,0.08); backdrop-filter:blur(10px); border-radius:0 0 12px 12px; padding:12px; color:#fff;">
+          <div style="width:100%; height:80px; background:linear-gradient(135deg, rgba(124,58,237,0.3), rgba(59,130,246,0.3)); border-radius:12px; margin-bottom:8px; display:flex; align-items:center; justify-content:center; font-size:11px;">活动封面图</div>
+          <strong>计科文化节·AI 体验日</strong>
+          <div style="color:rgba(255,255,255,0.6); margin:4px 0;">📅 5月30日 14:00 · 📍 学术会堂</div>
+          <div>
+            <span style="background:rgba(124,58,237,0.4); padding:2px 6px; border-radius:12px; font-size:10px;">科技</span>
+            <span style="background:rgba(59,130,246,0.4); padding:2px 6px; border-radius:12px; font-size:10px; margin-left:4px;">创新学分</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p class="subtitle" style="margin-top: 24px;">👆 点击卡片选择你偏好的风格（可多选，便于组合）。你更喜欢哪种视觉方向？</p>

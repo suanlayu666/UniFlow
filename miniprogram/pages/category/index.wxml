@@ -1,0 +1,85 @@
+<!--pages/category/index.wxml-->
+<view class="container">
+  <!-- 绿色头部 -->
+  <view class="green-header">
+    <text class="header-title">分类</text>
+    <text class="header-sub">按标签和学院筛选活动</text>
+  </view>
+
+  <!-- 筛选区域 -->
+  <view class="filter-section">
+    <!-- 标签筛选 -->
+    <view class="filter-group">
+      <text class="filter-label">活动标签</text>
+      <view class="tag-scroll">
+        <view
+          wx:for="{{allTags}}"
+          wx:key="*this"
+          class="filter-tag {{selectedTagsMap[item] ? 'active' : ''}}"
+          data-tag="{{item}}"
+          bindtap="onTagTap"
+        >{{item}}</view>
+      </view>
+    </view>
+
+    <!-- 学院筛选 -->
+    <view class="filter-group">
+      <text class="filter-label">所属学院</text>
+      <picker mode="selector" range="{{colleges}}" value="{{collegeIndex}}" bindchange="onCollegeChange">
+        <view class="college-picker">
+          <text>{{collegeIndex === 0 ? '全部学院' : colleges[collegeIndex]}}</text>
+          <text class="picker-arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 活动列表 -->
+  <view class="activity-list">
+    <view wx:if="{{loading}}" class="loading-state">
+      <text class="loading-text">加载中...</text>
+    </view>
+
+    <view wx:elif="{{filteredActivities.length === 0}}" class="empty-state">
+      <view class="icon icon-xl"><image src="/images/svg/search.svg" mode="aspectFit"/></view>
+      <text class="empty-text">没有找到匹配的活动</text>
+      <text class="empty-hint">试试其他标签或学院筛选</text>
+    </view>
+
+    <view
+      wx:for="{{filteredActivities}}"
+      wx:key="_id"
+      class="activity-card"
+      data-id="{{item._id}}"
+      bindtap="onCardTap"
+    >
+      <view class="card-left">
+        <image wx:if="{{item.coverImage}}" src="{{item.coverImage}}" mode="aspectFill" class="card-cover-small-img"/>
+        <view wx:else class="card-cover-small">
+          <text class="cover-placeholder-small">海报</text>
+        </view>
+      </view>
+      <view class="card-right">
+        <text class="card-title">{{item.title}}</text>
+        <view class="card-meta">
+          <view class="icon icon-sm"><image src="/images/svg/calendar.svg" mode="aspectFit"/></view>
+          <text class="meta-text">{{item.startTime}}</text>
+        </view>
+        <view class="card-meta">
+          <view class="icon icon-sm"><image src="/images/svg/location.svg" mode="aspectFit"/></view>
+          <text class="meta-text">{{item.location}}</text>
+        </view>
+        <view class="card-tags">
+          <text wx:for="{{item.tags}}" wx:key="*this" wx:for-item="tag" class="tag tag-sm">{{tag}}</text>
+        </view>
+        <view class="card-bottom">
+          <text class="card-org">{{item.orgName}}</text>
+          <view class="card-stats">
+            <view class="icon icon-sm"><image src="/images/svg/user.svg" mode="aspectFit"/></view>
+            <text>{{item.viewCount}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

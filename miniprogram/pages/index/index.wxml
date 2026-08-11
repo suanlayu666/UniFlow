@@ -1,0 +1,205 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 绿色头部 -->
+  <view class="green-header">
+    <text class="header-title">发现活动</text>
+    <text class="header-sub">中南民族大学校园活动平台</text>
+  </view>
+
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input-wrap">
+      <view class="icon"><image src="/images/svg/search.svg" mode="aspectFit"/></view>
+      <input
+        class="search-input"
+        placeholder="搜索活动名称、标签、地点"
+        value="{{searchKey}}"
+        bindinput="onSearchInput"
+        bindconfirm="onSearchConfirm"
+      />
+      <text wx:if="{{searchKey}}" class="search-clear" bindtap="onSearchClear">✕</text>
+    </view>
+  </view>
+
+  <!-- 骨架屏 -->
+  <view wx:if="{{loading && activities.length === 0}}" class="waterfall skeleton">
+    <view class="column">
+      <view class="skeleton-card">
+        <view class="skeleton-cover cover-short"></view>
+        <view class="skeleton-info">
+          <view class="skeleton-line skeleton-title"></view>
+          <view class="skeleton-line skeleton-meta"></view>
+          <view class="skeleton-line skeleton-meta short"></view>
+          <view class="skeleton-tags">
+            <view class="skeleton-tag"></view>
+            <view class="skeleton-tag"></view>
+          </view>
+        </view>
+      </view>
+      <view class="skeleton-card">
+        <view class="skeleton-cover cover-tall"></view>
+        <view class="skeleton-info">
+          <view class="skeleton-line skeleton-title"></view>
+          <view class="skeleton-line skeleton-meta"></view>
+          <view class="skeleton-line skeleton-meta short"></view>
+        </view>
+      </view>
+    </view>
+    <view class="column">
+      <view class="skeleton-card">
+        <view class="skeleton-cover cover-tall"></view>
+        <view class="skeleton-info">
+          <view class="skeleton-line skeleton-title"></view>
+          <view class="skeleton-line skeleton-meta"></view>
+          <view class="skeleton-tags">
+            <view class="skeleton-tag"></view>
+          </view>
+        </view>
+      </view>
+      <view class="skeleton-card">
+        <view class="skeleton-cover cover-short"></view>
+        <view class="skeleton-info">
+          <view class="skeleton-line skeleton-title"></view>
+          <view class="skeleton-line skeleton-meta"></view>
+          <view class="skeleton-line skeleton-meta short"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:elif="{{!loading && activities.length === 0}}" class="empty-state">
+    <view class="icon icon-xl"><image src="{{searchKey ? '/images/svg/search.svg' : '/images/svg/mailbox.svg'}}" mode="aspectFit"/></view>
+    <text class="empty-text">{{searchKey ? '未找到相关活动' : '暂无活动'}}</text>
+    <text class="empty-hint">{{searchKey ? '换个关键词试试' : '认证组织可以发布活动哦'}}</text>
+  </view>
+
+  <!-- 双列瀑布流 -->
+  <view wx:else>
+    <view class="waterfall">
+      <!-- 左列：偶数索引 -->
+      <view class="column">
+        <view
+          wx:for="{{activities}}"
+          wx:key="_id"
+          wx:if="{{index % 2 === 0}}"
+          class="activity-card"
+          data-id="{{item._id}}"
+          bindtap="onCardTap"
+        >
+          <!-- 封面图 -->
+          <view class="card-cover">
+            <image
+              wx:if="{{item.coverImage}}"
+              src="{{item.coverImage}}"
+              mode="widthFix"
+              class="cover-img"
+            />
+            <view wx:else class="cover-placeholder-box">
+              <text class="cover-placeholder">活动海报</text>
+            </view>
+          </view>
+
+          <!-- 信息区 -->
+          <view class="card-info">
+            <text class="card-title">{{item.title}}</text>
+
+            <view class="card-meta">
+              <view class="icon icon-sm"><image src="/images/svg/calendar.svg" mode="aspectFit"/></view>
+              <text class="meta-text">{{item.startTime}}</text>
+            </view>
+            <view class="card-meta">
+              <view class="icon icon-sm"><image src="/images/svg/location.svg" mode="aspectFit"/></view>
+              <text class="meta-text">{{item.location}}</text>
+            </view>
+
+            <!-- 标签 -->
+            <view class="card-tags">
+              <text
+                wx:for="{{item.tags}}"
+                wx:key="*this"
+                wx:for-item="tag"
+                class="tag"
+              >{{tag}}</text>
+            </view>
+
+            <!-- 底部：组织 + 热度 -->
+            <view class="card-footer">
+              <text class="footer-org">{{item.orgName}}</text>
+              <view class="footer-stats">
+                <view class="icon icon-sm"><image src="/images/svg/user.svg" mode="aspectFit"/></view>
+                <text>{{item.viewCount}}</text>
+                <view class="icon icon-sm" style="margin-left: 12rpx;"><image src="/images/svg/heart.svg" mode="aspectFit"/></view>
+                <text>{{item.likeCount}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 右列：奇数索引 -->
+      <view class="column">
+        <view
+          wx:for="{{activities}}"
+          wx:key="_id"
+          wx:if="{{index % 2 === 1}}"
+          class="activity-card"
+          data-id="{{item._id}}"
+          bindtap="onCardTap"
+        >
+          <!-- 封面图 -->
+          <view class="card-cover">
+            <image
+              wx:if="{{item.coverImage}}"
+              src="{{item.coverImage}}"
+              mode="widthFix"
+              class="cover-img"
+            />
+            <view wx:else class="cover-placeholder-box">
+              <text class="cover-placeholder">活动海报</text>
+            </view>
+          </view>
+
+          <!-- 信息区 -->
+          <view class="card-info">
+            <text class="card-title">{{item.title}}</text>
+
+            <view class="card-meta">
+              <view class="icon icon-sm"><image src="/images/svg/calendar.svg" mode="aspectFit"/></view>
+              <text class="meta-text">{{item.startTime}}</text>
+            </view>
+            <view class="card-meta">
+              <view class="icon icon-sm"><image src="/images/svg/location.svg" mode="aspectFit"/></view>
+              <text class="meta-text">{{item.location}}</text>
+            </view>
+
+            <!-- 标签 -->
+            <view class="card-tags">
+              <text
+                wx:for="{{item.tags}}"
+                wx:key="*this"
+                wx:for-item="tag"
+                class="tag"
+              >{{tag}}</text>
+            </view>
+
+            <!-- 底部：组织 + 热度 -->
+            <view class="card-footer">
+              <text class="footer-org">{{item.orgName}}</text>
+              <view class="footer-stats">
+                <view class="icon icon-sm"><image src="/images/svg/user.svg" mode="aspectFit"/></view>
+                <text>{{item.viewCount}}</text>
+                <view class="icon icon-sm" style="margin-left: 12rpx;"><image src="/images/svg/heart.svg" mode="aspectFit"/></view>
+                <text>{{item.likeCount}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{loading && activities.length > 0}}" class="loading-more">
+      <text class="loading-more-text">加载中...</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,98 @@
+<!--pages/checkin/stats/index.wxml-->
+<view class="container">
+  <view class="green-header">
+    <view class="header-row">
+      <view class="header-left">
+        <text class="header-title">签到统计</text>
+        <text class="header-sub">{{activityTitle}}</text>
+      </view>
+      <view class="btn-export" bindtap="onExportTap">
+        <view class="icon icon-sm"><image src="/images/svg/share.svg" mode="aspectFit"/></view>
+        <text class="export-text">导出</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 签到概览 -->
+  <view class="stats-card">
+    <view class="stats-row">
+      <view class="stats-item">
+        <text class="stats-num">{{total}}</text>
+        <text class="stats-label">总人数</text>
+      </view>
+      <view class="stats-divider"></view>
+      <view class="stats-item">
+        <text class="stats-num stats-success">{{checkedInCount}}</text>
+        <text class="stats-label">已签到</text>
+      </view>
+      <view class="stats-divider"></view>
+      <view class="stats-item">
+        <text class="stats-num stats-warning">{{notCheckedInCount}}</text>
+        <text class="stats-label">未签到</text>
+      </view>
+    </view>
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: {{checkInRate}}%"></view>
+    </view>
+    <text class="progress-text">签到率：{{checkInRate}}%</text>
+  </view>
+
+  <!-- Tab切换 -->
+  <view class="sub-tabs">
+    <view class="sub-tab {{activeTab === 'checked' ? 'active' : ''}}" bindtap="onTabChange" data-tab="checked">
+      已签到 ({{checkedInCount}})
+    </view>
+    <view class="sub-tab {{activeTab === 'unchecked' ? 'active' : ''}}" bindtap="onTabChange" data-tab="unchecked">
+      未签到 ({{notCheckedInCount}})
+    </view>
+  </view>
+
+  <!-- 已签到列表 -->
+  <view wx:if="{{activeTab === 'checked'}}" class="list">
+    <view wx:if="{{checkedInList.length === 0}}" class="empty-state">
+      <view class="icon icon-xl"><image src="/images/svg/check.svg" mode="aspectFit"/></view>
+      <text class="empty-text">暂无签到记录</text>
+    </view>
+    <view wx:for="{{checkedInList}}" wx:key="_id" class="record-card">
+      <view class="record-info">
+        <view wx:if="{{item.customDataList}}" class="record-fields">
+          <view wx:for="{{item.customDataList}}" wx:for-item="field" wx:key="key" class="record-field">
+            <text class="field-label">{{field.label}}：</text>
+            <text class="field-value">{{field.value}}</text>
+          </view>
+        </view>
+        <view wx:elif="{{item.type === 'team'}}" class="record-team">
+          <view class="icon icon-sm"><image src="/images/svg/users.svg" mode="aspectFit"/></view>
+          <text class="team-name">{{item.teamName || '未命名队伍'}}</text>
+          <text class="team-members">{{item.members.length}}人</text>
+        </view>
+        <text class="record-time">签到时间：{{item.checkInTimeStr}}</text>
+      </view>
+      <view class="record-status checked"><view class="icon"><image src="/images/svg/check.svg" mode="aspectFit"/></view></view>
+    </view>
+  </view>
+
+  <!-- 未签到列表 -->
+  <view wx:if="{{activeTab === 'unchecked'}}" class="list">
+    <view wx:if="{{notCheckedInList.length === 0}}" class="empty-state">
+      <text class="empty-icon">🎉</text>
+      <text class="empty-text">全员已签到</text>
+    </view>
+    <view wx:for="{{notCheckedInList}}" wx:key="_id" class="record-card">
+      <view class="record-info">
+        <view wx:if="{{item.customDataList}}" class="record-fields">
+          <view wx:for="{{item.customDataList}}" wx:for-item="field" wx:key="key" class="record-field">
+            <text class="field-label">{{field.label}}：</text>
+            <text class="field-value">{{field.value}}</text>
+          </view>
+        </view>
+        <view wx:elif="{{item.type === 'team'}}" class="record-team">
+          <view class="icon icon-sm"><image src="/images/svg/users.svg" mode="aspectFit"/></view>
+          <text class="team-name">{{item.teamName || '未命名队伍'}}</text>
+          <text class="team-members">{{item.members.length}}人</text>
+        </view>
+      </view>
+      <view class="record-status unchecked"><view class="icon"><image src="/images/svg/close.svg" mode="aspectFit"/></view></view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,111 @@
+<!--pages/admin/dashboard/index.wxml-->
+<view class="container">
+  <view class="green-header">
+    <text class="header-title">管理员后台</text>
+    <text class="header-sub">平台管理与数据统计</text>
+  </view>
+
+  <!-- 数据看板 -->
+  <view class="section">
+    <view class="section-title">
+      <view class="icon"><image src="/images/svg/chart.svg" mode="aspectFit"/></view>
+      <text>数据概览</text>
+    </view>
+    <view class="stats-grid">
+      <view class="stat-card">
+        <text class="stat-num">{{stats.users}}</text>
+        <text class="stat-label">总用户</text>
+        <view class="stat-icon-bg icon-blue">
+          <view class="icon"><image src="/images/svg/user.svg" mode="aspectFit"/></view>
+        </view>
+      </view>
+      <view class="stat-card">
+        <text class="stat-num">{{stats.activities}}</text>
+        <text class="stat-label">活动数</text>
+        <view class="stat-icon-bg icon-green">
+          <view class="icon"><image src="/images/svg/clipboard.svg" mode="aspectFit"/></view>
+        </view>
+      </view>
+      <view class="stat-card">
+        <text class="stat-num">{{stats.registrations}}</text>
+        <text class="stat-label">报名数</text>
+        <view class="stat-icon-bg icon-orange">
+          <view class="icon"><image src="/images/svg/edit.svg" mode="aspectFit"/></view>
+        </view>
+      </view>
+      <view class="stat-card">
+        <text class="stat-num">{{stats.pending}}</text>
+        <text class="stat-label">待审核</text>
+        <view class="stat-icon-bg icon-red">
+          <view class="icon"><image src="/images/svg/clock.svg" mode="aspectFit"/></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 待审核组织 -->
+  <view class="section">
+    <view class="section-title">
+      <view class="icon"><image src="/images/svg/org.svg" mode="aspectFit"/></view>
+      <text>待审核组织</text>
+      <text wx:if="{{orgList.length > 0}}" class="section-badge">{{orgList.length}}</text>
+    </view>
+
+    <view wx:if="{{orgList.length === 0}}" class="empty-state">
+      <view class="icon icon-xl"><image src="/images/svg/check.svg" mode="aspectFit"/></view>
+      <text class="empty-text">暂无待审核组织</text>
+    </view>
+
+    <view wx:for="{{orgList}}" wx:key="_id" class="audit-card">
+      <view class="audit-header">
+        <view class="audit-avatar">
+          <view class="icon"><image src="/images/svg/org.svg" mode="aspectFit"/></view>
+        </view>
+        <view class="audit-info">
+          <text class="audit-name">{{item.name}}</text>
+          <text class="audit-meta">申请人：{{item.applicant}} · {{item.type}}</text>
+        </view>
+        <view class="audit-status pending">待审核</view>
+      </view>
+      <view class="audit-desc">{{item.desc}}</view>
+      <view class="audit-actions">
+        <button class="btn-reject" data-id="{{item._id}}" bindtap="onReject">拒绝</button>
+        <button class="btn-approve" data-id="{{item._id}}" bindtap="onApprove">通过</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快捷操作 -->
+  <view class="section">
+    <view class="section-title">
+      <view class="icon"><image src="/images/svg/settings.svg" mode="aspectFit"/></view>
+      <text>快捷操作</text>
+    </view>
+    <view class="quick-grid">
+      <view class="quick-item" data-url="/pages/admin/activities/index" bindtap="onQuickTap">
+        <view class="quick-icon-bg bg-green">
+          <view class="icon"><image src="/images/svg/clipboard.svg" mode="aspectFit"/></view>
+        </view>
+        <text class="quick-label">活动管理</text>
+      </view>
+      <view class="quick-item" data-url="/pages/admin/orgs/index" bindtap="onQuickTap">
+        <view class="quick-icon-bg bg-blue">
+          <view class="icon"><image src="/images/svg/org.svg" mode="aspectFit"/></view>
+        </view>
+        <text class="quick-label">组织管理</text>
+      </view>
+      <view class="quick-item" data-url="/pages/admin/users/index" bindtap="onQuickTap">
+        <view class="quick-icon-bg bg-orange">
+          <view class="icon"><image src="/images/svg/user.svg" mode="aspectFit"/></view>
+        </view>
+        <text class="quick-label">用户管理</text>
+      </view>
+      <view class="quick-item" data-url="/pages/admin/stats/index" bindtap="onQuickTap">
+        <view class="quick-icon-bg bg-purple">
+          <view class="icon"><image src="/images/svg/chart.svg" mode="aspectFit"/></view>
+        </view>
+        <text class="quick-label">数据统计</text>
+      </view>
+    </view>
+  </view>
+</view>

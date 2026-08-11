@@ -1,0 +1,44 @@
+<!--pages/org/apply/index.wxml-->
+<view class="container">
+  <view class="green-header">
+    <text class="header-title">组织认证</text>
+    <text class="header-sub">申请成为组织用户</text>
+  </view>
+
+  <view class="form-section">
+    <view class="form-item">
+      <text class="form-label">组织名称 *</text>
+      <input class="form-input" placeholder="如：计算机协会" value="{{orgName}}" bindinput="onNameInput"/>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">组织类型 *</text>
+      <picker range="{{orgTypes}}" value="{{typeIndex}}" bindchange="onTypeChange">
+        <view class="picker-box">
+          <text>{{orgTypes[typeIndex]}}</text>
+          <text class="picker-arrow">▾</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">组织简介 *</text>
+      <textarea class="form-textarea" placeholder="请简要介绍组织的宗旨和活动范围..." maxlength="500" value="{{orgDesc}}" bindinput="onDescInput"/>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">证明材料</text>
+      <view class="upload-area" bindtap="onChooseCert">
+        <image wx:if="{{certificate}}" src="{{certificate}}" mode="aspectFill" class="cert-preview"/>
+        <block wx:else>
+          <text class="upload-icon">📷</text>
+          <text class="upload-text">上传组织证明材料（可选）</text>
+        </block>
+      </view>
+    </view>
+  </view>
+
+  <button class="btn-submit" bindtap="onSubmit" disabled="{{submitting}}">
+    {{submitting ? '提交中...' : '提交申请'}}
+  </button>
+</view>

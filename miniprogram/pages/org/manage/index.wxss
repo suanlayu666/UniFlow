@@ -1,0 +1,86 @@
+.green-header { background: #008252; padding: 20rpx 32rpx 40rpx; }
+.header-title { display: block; font-size: 40rpx; font-weight: 600; color: #FFFFFF; }
+.header-sub { display: block; font-size: 24rpx; color: rgba(255,255,255,0.8); margin-top: 8rpx; }
+
+/* 组织信息卡片 */
+.org-info-card {
+  background: #FFFFFF;
+  margin: 24rpx 32rpx;
+  border-radius: 24rpx;
+  padding: 24rpx;
+}
+
+.org-info-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.org-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  background: #F5F5F5;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  margin-right: 20rpx;
+}
+
+.org-info-detail {
+  flex: 1;
+}
+
+.org-name {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 4rpx;
+}
+
+.org-type {
+  display: block;
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.org-desc {
+  display: block;
+  font-size: 26rpx;
+  color: #666666;
+  line-height: 1.6;
+  padding: 16rpx;
+  background: #F9F9F9;
+  border-radius: 12rpx;
+}
+
+.activity-manage-card { background: #FFFFFF; margin: 16rpx 32rpx; border-radius: 24rpx; padding: 24rpx; }
+.manage-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16rpx; }
+.manage-title { font-size: 28rpx; font-weight: 600; color: #333; flex: 1; }
+.manage-status { font-size: 22rpx; padding: 4rpx 16rpx; border-radius: 8rpx; margin-left: 16rpx; }
+.manage-status.open { background: #E6F5EE; color: #008252; }
+
+.manage-stats { display: flex; gap: 24rpx; margin-bottom: 20rpx; }
+.manage-stat-row { display: flex; align-items: center; gap: 6rpx; }
+.manage-stat { font-size: 22rpx; color: #999; }
+.manage-stat-row.pending .manage-stat { color: #FA8C16; font-weight: 600; }
+
+.manage-actions { display: flex; gap: 16rpx; }
+.btn-action { flex: 1; background: #008252; color: #FFF; font-size: 26rpx; border-radius: 12rpx; padding: 16rpx 0; }
+.btn-action::after { border: none; }
+.btn-outline-action { background: #FFF; color: #008252; border: 2rpx solid #008252; }
+.btn-cancel { background: #FFF7E6; color: #FA8C16; }
+.btn-delete { background: #FFF1F0; color: #FF4D4F; }
+
+.manage-status.closed { background: #FFF1F0; color: #FF4D4F; }
+
+.loading-state { display: flex; align-items: center; justify-content: center; padding: 200rpx 0; }
+.loading-text { font-size: 28rpx; color: #999; }
+
+.empty-state { display: flex; flex-direction: column; align-items: center; padding: 200rpx 0; }
+.empty-icon { font-size: 80rpx; margin-bottom: 20rpx; }
+.empty-text { font-size: 28rpx; color: #999; margin-bottom: 32rpx; }
+.btn-go-create { background: #008252; color: #FFF; border-radius: 48rpx; font-size: 28rpx; padding: 16rpx 48rpx; }
+.btn-go-create::after { border: none; }
