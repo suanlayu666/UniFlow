@@ -45,7 +45,7 @@
     "disableSWC": true
   },
   "appid": "wx1935e755b2f414c0",
-  "projectname": "quickstart-wx-cloud",
+  "projectname": "UniFlow",
   "libVersion": "2.20.1",
   "cloudfunctionTemplateRoot": "cloudfunctionTemplate/",
   "condition": {
